@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Интерактивные шпаргалки по HTML, CSS, JavaScript и Git и кликабельный макет лендинга с разбором классов по БЭМ.">
+<meta name="description" content="Интерактивные шпаргалки по HTML, CSS, JavaScript, Git и Gulp и кликабельный макет лендинга с разбором классов по БЭМ.">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Шпора фронтендера</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
   --mod: #c96a06;
   --code-bg: #f6f7fb;
   --dot: #c9cfdb;
-  --c-html: #e8590c; --c-css: #1c64f2; --c-bem: #7048e8; --c-js: #a87500; --c-git: #e03131;
+  --c-html: #e8590c; --c-css: #1c64f2; --c-bem: #7048e8; --c-js: #a87500; --c-git: #e03131; --c-gulp: #0b8a8a;
   --tok-prop: #1c64f2; --tok-sel: #c2410c; --tok-str: #0f7b55; --tok-attr: #7048e8; --tok-kw: #c2255c;
   --f-display: "Unbounded", "Onest", system-ui, sans-serif;
   --shadow: 0 1px 2px rgba(27, 33, 48, .06), 0 8px 24px rgba(27, 33, 48, .06);
@@ -40,7 +40,7 @@
     --canvas: #11141b; --surface: #1a1e28; --surface-2: #222736; --ink: #e7eaf1; --muted: #9ba4b6;
     --line: #333a4b; --wire: #232938; --wire-ink: #6c768b; --accent: #7b8cff; --accent-ink: #0f1320;
     --block: #74a0ff; --elem: #3ccf98; --mod: #f3a24c; --code-bg: #141821; --dot: #2a3040;
-    --c-html: #ff8f4a; --c-css: #6b9bff; --c-bem: #a991ff; --c-js: #f5c542; --c-git: #ff6b6b;
+    --c-html: #ff8f4a; --c-css: #6b9bff; --c-bem: #a991ff; --c-js: #f5c542; --c-git: #ff6b6b; --c-gulp: #3dd6c4;
     --tok-prop: #7aa7ff; --tok-sel: #ff9e64; --tok-str: #5fd4a0; --tok-attr: #b49cff; --tok-kw: #ff79b0;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); color-scheme: dark;
   }
@@ -49,7 +49,7 @@
   --canvas: #11141b; --surface: #1a1e28; --surface-2: #222736; --ink: #e7eaf1; --muted: #9ba4b6;
   --line: #333a4b; --wire: #232938; --wire-ink: #6c768b; --accent: #7b8cff; --accent-ink: #0f1320;
   --block: #74a0ff; --elem: #3ccf98; --mod: #f3a24c; --code-bg: #141821; --dot: #2a3040;
-    --c-html: #ff8f4a; --c-css: #6b9bff; --c-bem: #a991ff; --c-js: #f5c542; --c-git: #ff6b6b;
+    --c-html: #ff8f4a; --c-css: #6b9bff; --c-bem: #a991ff; --c-js: #f5c542; --c-git: #ff6b6b; --c-gulp: #3dd6c4;
     --tok-prop: #7aa7ff; --tok-sel: #ff9e64; --tok-str: #5fd4a0; --tok-attr: #b49cff; --tok-kw: #ff79b0;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); color-scheme: dark;
 }
@@ -391,6 +391,7 @@ body > main { padding-block: 28px 80px; }
 [data-view="bem"], .bar__tab[data-go="bem"], [data-topic="bem"] { --accent: var(--c-bem); }
 [data-view="js"], .bar__tab[data-go="js"], [data-topic="js"] { --accent: var(--c-js); }
 [data-view="git"], .bar__tab[data-go="git"], [data-topic="git"] { --accent: var(--c-git); }
+[data-view="gulp"], .bar__tab[data-go="gulp"], [data-topic="gulp"] { --accent: var(--c-gulp); }
 [data-topic="gloss"] { --accent: var(--muted); }
 div.results__item { cursor: default; }
 body { background-color: var(--canvas); background-image: radial-gradient(var(--dot) 1px, transparent 1.4px); background-size: 22px 22px; background-attachment: fixed; }
@@ -432,7 +433,7 @@ h1, .intro__title { font-family: var(--f-display); font-weight: 700; letter-spac
 .intro p { font-size: 17px; color: var(--muted); max-width: 56ch; }
 .search { border-radius: 4px; max-width: none; padding: 6px 16px; box-shadow: var(--shadow); }
 .search input { font-size: 17px; }
-.route { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+.route { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
 .route__step { position: relative; display: grid; gap: 10px; align-content: start; }
 .route__num { display: flex; align-items: center; gap: 8px; font: 600 12px var(--f-mono); color: var(--muted); }
 .route__num i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--surface); border: 2px solid var(--accent); color: var(--accent); }
@@ -563,6 +564,142 @@ h1, .intro__title { font-family: var(--f-display); font-weight: 700; letter-spac
 .inspector__tools { display: flex; gap: 6px; }
 .inspector__tools .btn:disabled { opacity: .4; cursor: default; }
 
+/* ---------- Gulp: template with a blank ---------- */
+.gp-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.gp-card__col { position: relative; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.gp-card__col + .gp-card__col::before { content: "→"; position: absolute; left: -19px; top: 40px; color: var(--muted); font-weight: 700; }
+.gp-card__h { font: 600 13px var(--f-ui); }
+.gp-card__col small { color: var(--muted); font-size: 13px; }
+.gp-mini { margin: 0; background: #1e1e1e; color: #d4d4d4; border-radius: 4px; padding: 12px 14px; font: 12.5px/1.8 var(--f-mono); white-space: pre-wrap; word-break: break-word; }
+.gp-mini .tok-s { color: #ce9178; } .gp-mini .tok-x { color: #c586c0; } .gp-mini .tok-k { color: #569cd6; }
+.gp-postcards { display: grid; gap: 8px; }
+.gp-postcard { background: linear-gradient(135deg, #fff4e6, #ffe8cc); color: #5c3b00; border-radius: 4px; padding: 14px 16px; font: 600 15px var(--f-ui); box-shadow: var(--shadow); }
+.gp-postcard b { color: #d9480f; }
+
+/* ---------- Gulp: VS Code-like editor ---------- */
+.gp-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gp-try { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gp-try > span { font-size: 13px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+.gp-try button { border: 1px solid var(--line); background: var(--surface); padding: 5px 11px; border-radius: 99px; cursor: pointer; font-size: 13px; }
+.gp-try button:hover { border-color: var(--accent); }
+.vsc { --v-bg: #1e1e1e; --v-side: #252526; --v-ink: #d4d4d4; --v-mute: #8b8b8b; --v-blue: #007acc;
+  background: var(--v-bg); color: var(--v-ink); border: 1px solid #111; border-radius: 6px; overflow: hidden; font: 13px/1.5 var(--f-ui); }
+.vsc .tok-k { color: #569cd6; } .vsc .tok-a { color: #9cdcfe; } .vsc .tok-s { color: #ce9178; } .vsc .tok-c { color: #6a9955; }
+.vsc .tok-p { color: #d7ba7d; } .vsc .tok-v { color: #ce9178; } .vsc .tok-x { color: #c586c0; }
+.vsc__title { position: relative; height: 30px; display: flex; align-items: center; justify-content: center; background: #3c3c3c; color: #ccc; font-size: 12px; }
+.vsc__title::before { content: ""; position: absolute; left: 12px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: 18px 0 #febc2e, 36px 0 #28c840; }
+.vsc__main { display: grid; grid-template-columns: 44px 220px minmax(0, 1fr); }
+.vsc__act { background: #333; display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 12px; color: #858585; }
+.vsc__act svg:first-child { color: #fff; }
+.vsc__side { background: var(--v-side); border-right: 1px solid #1b1b1b; padding-bottom: 10px; overflow: auto; }
+.vsc__side-h { font: 600 11px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: #bbb; padding: 10px 14px 6px; }
+.vsc__row { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; color: var(--v-ink); text-align: left; padding: 3px 8px 3px calc(8px + var(--d) * 14px); font: 13px/1.45 var(--f-ui); cursor: pointer; white-space: nowrap; }
+.vsc__row:hover { background: #2a2d2e; }
+.vsc__row[aria-current="true"] { background: #37373d; box-shadow: inset 0 0 0 1px var(--v-blue); }
+.vsc__row--dir { cursor: default; color: #ccc; font-weight: 600; }
+.vsc__row--dir:hover { background: none; }
+.vsc__row--flash { animation: vsc-flash 1.2s ease; }
+@keyframes vsc-flash { 0%, 30% { background: rgba(137, 209, 133, .28); } }
+.vsc__ico { flex: none; width: 18px; text-align: center; font: 700 10px var(--f-mono); }
+.ico-dir { color: #dcb67a; font-size: 11px; } .ico-html { color: #e37933; } .ico-less, .ico-css { color: #519aba; } .ico-js { color: #cbcb41; }
+.vsc__note { margin-left: auto; padding-left: 8px; color: var(--v-mute); font: 400 11px var(--f-ui); }
+.vsc__note--tag { color: #ffab40; }
+.vsc__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
+.vsc__group { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid #2b2b2b; }
+.vsc__group:first-child { border-left: 0; }
+.vsc__tabs { display: flex; background: #252526; overflow-x: auto; scrollbar-width: none; min-height: 35px; }
+.vsc__tab { display: flex; align-items: center; gap: 6px; height: 35px; padding: 0 12px; border: 0; border-right: 1px solid #1e1e1e; background: #2d2d2d; color: #969696; font: 13px var(--f-ui); cursor: pointer; white-space: nowrap; }
+.vsc__tab small { color: #6e6e6e; font-size: 11px; }
+.vsc__tab[aria-selected="true"] { background: var(--v-bg); color: #fff; box-shadow: inset 0 1px 0 var(--accent); }
+.vsc__crumbs { padding: 4px 14px; color: var(--v-mute); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vsc__code { flex: 1; overflow: auto; max-height: 470px; padding: 2px 0 12px; font: 12.5px/1.7 var(--f-mono); }
+.vsc__lines { display: grid; min-width: max-content; }
+.vsc__ln { display: flex; }
+.vsc__ln > i { flex: none; width: 42px; padding-right: 14px; text-align: right; color: #6e7681; font-style: normal; user-select: none; }
+.vsc__ln > span { white-space: pre; padding-right: 16px; }
+.vsc__ln--hl { background: rgba(255, 212, 0, .1); box-shadow: inset 2px 0 #ffd400; }
+.vsc__ln--hl > i { color: #ffd400; }
+.vsc__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); border-top: 1px solid #3c3c3c; }
+.vsc__pane { display: flex; flex-direction: column; min-width: 0; }
+.vsc__pane + .vsc__pane { border-left: 1px solid #2b2b2b; }
+.vsc__panel-h { padding: 7px 14px; font: 600 11px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: #e7e7e7; }
+.vsc__panel-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.vsc__seg { display: flex; gap: 2px; }
+.vsc__seg button { border: 0; background: none; color: #969696; padding: 2px 8px; border-radius: 3px; cursor: pointer; font: 600 11px var(--f-ui); letter-spacing: .04em; text-transform: uppercase; }
+.vsc__seg button[aria-pressed="true"] { background: #37373d; color: #fff; }
+.gp-el { margin: 0 12px 12px; background: var(--v-bg); border-radius: 3px; max-height: 300px; }
+.vsc__panel-h > span { display: inline-block; padding-bottom: 3px; border-bottom: 1px solid var(--accent); }
+.vsc__term { flex: 1; padding: 2px 14px 12px; overflow: auto; max-height: 260px; min-height: 200px; font: 12px/1.65 var(--f-mono); color: #ccc; }
+.vsc__term div { white-space: pre-wrap; word-break: break-word; }
+.t-time { color: #8b8b8b; } .t-p { color: #89d185; } .t-ok { color: #89d185; } .t-sub { color: #ffab40; } .t-bad { color: #ff6b6b; }
+.vsc__browser { background: var(--v-side); }
+.vsc__url { margin: 0 12px 8px; padding: 3px 10px; background: #3c3c3c; border-radius: 4px; color: #ccc; font: 12px var(--f-mono); }
+.vsc__status { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 3px 10px; background: var(--v-blue); color: #fff; font-size: 12px; }
+.vsc__status span:last-child { margin-left: auto; }
+
+/* values travelling from page to component */
+.gp-v, .gp-in { --k: #ffab40; }
+.gp-v--title { --k: #7ee787; } .gp-v--m { --k: #79c0ff; }
+.gp-v { display: inline-block; color: var(--k); background: color-mix(in srgb, var(--k) 16%, transparent); border-radius: 3px; padding: 0 2px; font: inherit; }
+.gp-slot { outline: 1.5px dashed var(--k); outline-offset: 1px; background: transparent; }
+.gp-bad { --k: #ff6b6b; text-decoration: underline wavy #ff6b6b; text-underline-offset: 3px; }
+.gp-in { color: var(--k); background: color-mix(in srgb, var(--k) 14%, transparent); border: 1px dashed var(--k); border-radius: 3px; padding: 0 3px; margin: 0; font: inherit; line-height: 1.35; outline: none; cursor: text; min-width: 1ch; }
+.gp-in:focus { border-style: solid; background: color-mix(in srgb, var(--k) 24%, transparent); }
+.gp-in--hint { animation: gp-hint 1.8s ease-in-out infinite; }
+@keyframes gp-hint { 50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--k) 35%, transparent); } }
+.vsc__group--pop .gp-v { animation: gp-pop .9s ease; }
+@keyframes gp-pop { 0% { transform: scale(1.6); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k) 40%, transparent); } }
+
+/* mini browser */
+.gp-site { flex: 1; margin: 0 12px 12px; padding: 8px; background: #fff; color: #1b2130; border-radius: 3px; font: 11px/1.35 var(--f-ui); }
+.gp-site__bar { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; background: #1b1b1b; color: #fff; font: 600 10px var(--f-mono); }
+.gp-site__bar span:last-child { color: #9aa3b4; font-weight: 400; }
+.gp-site__page { position: relative; margin: 22px 0 10px; padding: 8px; outline: 1.5px dashed var(--accent); }
+.gp-site__page::before { content: attr(data-label); position: absolute; left: 0; top: -17px; font: 600 10px var(--f-mono); color: var(--accent); }
+.gp-site__hero { height: 46px; display: grid; place-items: center; background: repeating-linear-gradient(45deg, #eef1f6 0 8px, #e3e7ef 8px 16px); color: #6c768b; font: 600 10px var(--f-mono); }
+.gp-site__h1 { font: 700 18px/1.1 var(--f-display); }
+.gp-site__events { position: relative; display: grid; gap: 6px; margin-top: var(--m); padding: 8px; background: #fff7ec; outline: 2px solid #f08c00; outline-offset: -2px; transition: margin-top .35s; }
+.gp-site__cls { font: 600 10px var(--f-mono); color: #a85b00; word-break: break-all; }
+.gp-site__warn { color: #e03131; font-weight: 700; }
+.gp-site__plate { justify-self: center; min-width: 50%; text-align: center; padding: 4px 14px; background: #1b1b1b; color: #fff; text-transform: uppercase; font: 600 10px var(--f-ui); letter-spacing: .04em; }
+.gp-site__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.gp-site__cards i { height: 34px; background: #e3e7ef; border-radius: 2px; }
+.gp-ruler { position: absolute; left: 50%; bottom: 100%; height: var(--m); border-left: 2px solid #e8590c; transition: height .35s; }
+.gp-ruler::before, .gp-ruler::after { content: ""; position: absolute; left: -5px; width: 8px; border-top: 2px solid #e8590c; }
+.gp-ruler::before { top: 0; } .gp-ruler::after { bottom: 0; }
+.gp-ruler span { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font: 700 10px var(--f-mono); color: #e8590c; white-space: nowrap; background: #fff; padding: 0 3px; }
+.gp-site--pulse .gp-site__events { animation: gp-pulse 1.2s ease; }
+@keyframes gp-pulse { 0%, 40% { box-shadow: 0 0 0 4px rgba(240, 140, 0, .45); } }
+
+/* explanation chain under the editor */
+.gp-explain { display: grid; gap: 10px; font-size: 15px; }
+.gp-explain .gp-v--class, .gp-explain .gp-v:not([class*="gp-v--"]) { --k: var(--mod); }
+.gp-explain .gp-v--title { --k: var(--elem); }
+.gp-explain .gp-bad { --k: #e03131; }
+.gp-chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.gp-chain > i { align-self: center; font-style: normal; color: var(--muted); font-weight: 700; }
+.gp-chain__i { display: grid; gap: 2px; padding: 6px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; font: 500 12.5px var(--f-mono); }
+.gp-chain__i small { font: 600 10px var(--f-ui); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.gp-chain__i--ok { border-color: #2f9e44; color: #2f9e44; font-weight: 700; align-content: center; }
+.gp-chain__i--bad { border-color: #e03131; color: #e03131; font-weight: 700; align-content: center; }
+
+@media (max-width: 1100px) {
+  .vsc__groups { grid-template-columns: minmax(0, 1fr); }
+  .vsc__group { border-left: 0; }
+  .vsc__group + .vsc__group { border-top: 1px solid #3c3c3c; }
+  .vsc__code { max-height: 400px; }
+}
+@media (max-width: 760px) {
+  .gp-card { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .gp-card__col + .gp-card__col::before { content: "↓"; left: 50%; top: -20px; }
+  .vsc__main { grid-template-columns: minmax(0, 1fr); }
+  .vsc__act { display: none; }
+  .vsc__side { max-height: 210px; border-right: 0; border-bottom: 1px solid #1b1b1b; }
+  .vsc__panel { grid-template-columns: minmax(0, 1fr); }
+  .vsc__pane + .vsc__pane { border-left: 0; border-top: 1px solid #3c3c3c; }
+  .vsc__term { min-height: 120px; max-height: 180px; }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 <script src="/metrika.js"></script>
@@ -577,6 +714,7 @@ h1, .intro__title { font-family: var(--f-display); font-weight: 700; letter-spac
       <a class="bar__tab" href="#html" data-go="html">HTML</a>
       <a class="bar__tab" href="#css" data-go="css">CSS</a>
       <a class="bar__tab" href="#bem" data-go="bem">БЭМ</a>
+      <a class="bar__tab" href="#gulp" data-go="gulp">Gulp</a>
       <a class="bar__tab" href="#js" data-go="js">JavaScript</a>
     </nav>
   </div>
@@ -604,6 +742,7 @@ h1, .intro__title { font-family: var(--f-display); font-weight: 700; letter-spac
       <span class="eyebrow">БЭМ</span>
       <h1>Макет лендинга по БЭМ</h1>
       <p>Главная Lenni ART из макета в Pixso: шапка, первый экран, «О нас», «Мероприятия», «Блог», «Контакты», слоган и подвал. Нажмите на любую часть: откроется разбор её классов, что в каждом из них писать и пример CSS. При наведении видны имя класса, размер и внутренние отступы, как в Pixso.</p>
+      <p class="note">Как разнести этот лендинг на компоненты и откуда у секции берётся класс <code>home__events</code>, показано в разделе <a href="#gulp" data-go="gulp">Gulp</a>.</p>
     </div>
     <div class="widget bem-intro" data-frame="Frame · Что такое БЭМ">
       <div class="widget__body">
@@ -940,6 +1079,82 @@ h1, .intro__title { font-family: var(--f-display); font-weight: 700; letter-spac
     <div class="filter" id="gitFilter"></div>
     <div class="cards" data-cards="git"></div>
   </section>
+
+  <!-- ================= GULP ================= -->
+  <section data-view="gulp" hidden>
+    <div class="view-head">
+      <span class="eyebrow">Gulp</span>
+      <h1>Компоненты и @@include</h1>
+      <p>Шапку, подвал и секции пишем по одному разу, каждую в своём файле. Такой файл называют компонентом. На странице его не копируем, а вставляем одной строкой <code>@@include</code>. Если компоненту на разных страницах нужно что-то своё, например класс или заголовок, это значение передаём ему в скобках.</p>
+      <p class="note">Пример — секция «Мероприятия» из макета в разделе <a href="#bem" data-go="bem">БЭМ</a>. Там она размечена как <code>&lt;section class="home__events events"&gt;</code>. Ниже видно, откуда берётся <code>home__events</code>.</p>
+    </div>
+
+    <div class="widget" data-frame="Frame · Шаблон с пропуском">
+      <div class="widget__head"><div><h2>Сначала совсем просто: шаблон с пропуском</h2><p>Один шаблон открытки и две открытки. Впишите в рамки любые имена</p></div></div>
+      <div class="widget__body">
+        <div class="gp-card">
+          <div class="gp-card__col">
+            <span class="gp-card__h">1. Шаблон, файл card.html</span>
+            <pre class="gp-mini">&lt;p&gt;С днём рождения, <mark class="gp-v gp-slot">@@name</mark>!&lt;/p&gt;</pre>
+            <small>Вместо имени пустая клеточка <code>@@name</code>. Шаблон не знает, кому открытка.</small>
+          </div>
+          <div class="gp-card__col">
+            <span class="gp-card__h">2. Вставляем шаблон два раза и передаём имя</span>
+            <pre class="gp-mini"><span class="tok-x">@@include</span>(<span class="tok-s">'card.html'</span>, {<span class="tok-s">"name"</span>: "<input class="gp-in gp-in--hint" data-card="A" value="Маша" size="4" spellcheck="false" aria-label="Имя для первой открытки">"})
+<span class="tok-x">@@include</span>(<span class="tok-s">'card.html'</span>, {<span class="tok-s">"name"</span>: "<input class="gp-in gp-in--hint" data-card="B" value="Петя" size="4" spellcheck="false" aria-label="Имя для второй открытки">"})</pre>
+            <small>Имя записано один раз, рядом со словом <code>"name"</code>.</small>
+          </div>
+          <div class="gp-card__col">
+            <span class="gp-card__h">3. Gulp собрал две открытки</span>
+            <div class="gp-postcards">
+              <div class="gp-postcard">С днём рождения, <b id="gpCardA">Маша</b>!</div>
+              <div class="gp-postcard">С днём рождения, <b id="gpCardB">Петя</b>!</div>
+            </div>
+          </div>
+        </div>
+        <p class="explain"><b>@@name</b> не команда и не магия. Это пустая клеточка, как в анкете «Имя: ______». Gulp делает обычное «найти и заменить»: находит <b>@@name</b> и ставит туда то, что передали. <b>@@class</b> устроен точно так же, только туда вписывают не имя, а название класса.</p>
+      </div>
+    </div>
+
+    <div class="widget" data-frame="Frame · Редактор">
+      <div class="widget__head">
+        <div><h2>Как класс попадает со страницы в секцию</h2><p>Проект открыт как в VS Code. Слева страница, справа файл, который вы выбрали в проводнике. Значения в рамках меняются прямо в коде</p></div>
+        <div class="gp-tools">
+          <div class="seg" id="gpPage"><button type="button" data-page="index" aria-pressed="true">index.html</button><button type="button" data-page="events" aria-pressed="false">events.html</button></div>
+          <button class="btn btn--primary btn--small" type="button" id="gpStep">▶ По шагам</button>
+          <button class="btn btn--small" type="button" id="gpAll" hidden>Показать всё</button>
+        </div>
+      </div>
+      <div class="widget__body">
+        <div class="gp-try" id="gpTry">
+          <span>Попробуйте:</span>
+          <button type="button" data-try="omit" id="gpOmit">Стереть class</button>
+          <button type="button" data-try="typo">Опечатка: одно _</button>
+          <button type="button" data-try="foreign">Класс с другой страницы</button>
+          <button type="button" data-try="reset">Как было</button>
+        </div>
+        <div class="vsc" id="vsc">
+          <div class="vsc__title">lenni-art</div>
+          <div class="vsc__main">
+            <div class="vsc__act" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </div>
+            <nav class="vsc__side" id="gpTree" aria-label="Проводник"></nav>
+            <div class="vsc__groups"><div class="vsc__group"></div><div class="vsc__group"></div></div>
+          </div>
+          <div class="vsc__panel">
+            <div class="vsc__pane"><div class="vsc__panel-h"><span>Терминал</span></div><div class="vsc__term" id="gpTerm"></div></div>
+            <div class="vsc__pane vsc__browser"><div class="vsc__panel-h"><span>Браузер</span><div class="vsc__seg" id="gpView"><button type="button" data-pane="page" aria-pressed="true">Страница</button><button type="button" data-pane="code" aria-pressed="false">Элементы</button></div></div><div class="vsc__url" id="gpUrl"></div><div class="gp-site" id="gpSite"></div><div class="vsc__code gp-el" id="gpEl" hidden></div></div>
+          </div>
+          <div class="vsc__status"><span>⎇ main</span><span>● gulp следит за src/</span><span>UTF-8</span></div>
+        </div>
+        <div class="explain gp-explain" id="gpExplain"></div>
+      </div>
+    </div>
+    <div class="filter" id="gulpFilter"></div>
+    <div class="cards" data-cards="gulp"></div>
+  </section>
 </main>
 
 <div class="tag-label" id="tagLabel" hidden></div>
@@ -956,13 +1171,14 @@ function hl(code, lang) {
   let s = esc(code);
   const val = '((?:[^;{}\\n&<]|&[a-z#0-9]+;)+)';
   if (lang === 'git') return s.replace(/^(\s*)(#.*)$/gm, '$1<span class="tok-c">$2</span>').replace(/^(git|npm|cd|mkdir)\b/gm, '<span class="tok-k">$1</span>').replace(/(\s)(--?[a-z-]+)/g, '$1<span class="tok-a">$2</span>').replace(/(&quot;.*?&quot;)/g, '<span class="tok-s">$1</span>');
-  if (lang === 'html') return s.replace(/(\s)([a-z-]+)(=)(?=&quot;)/g, '$1<span class="tok-a">$2</span>$3').replace(/(&lt;!--.*?--&gt;)/g, '<span class="tok-c">$1</span>').replace(/(&lt;\/?)([a-z0-9!-]+)/gi, '$1<span class="tok-k">$2</span>').replace(/(&quot;.*?&quot;)/g, '<span class="tok-s">$1</span>');
+  if (lang === 'html') return s.replace(/(\s)([a-z-]+)(=)(?=&quot;)/g, '$1<span class="tok-a">$2</span>$3').replace(/(&lt;!--.*?--&gt;)/g, '<span class="tok-c">$1</span>').replace(/(&lt;\/?)([a-z0-9!-]+)/gi, '$1<span class="tok-k">$2</span>').replace(/(&quot;.*?&quot;)/g, '<span class="tok-s">$1</span>').replace(/(@@[a-z]+)/g, '<span class="tok-x">$1</span>');
   if (lang === 'css') return s.replace(/(\/\*.*?\*\/)/g, '<span class="tok-c">$1</span>').replace(/^(\s*)([^\s{<][^{<]*?)(\s*\{)/gm, '$1<span class="tok-p">$2</span>$3').replace(new RegExp('([a-z-]+)(\\s*:\\s*)' + val + '(;)', 'g'), '<span class="tok-k">$1</span>$2<span class="tok-v">$3</span>$4');
   return s.replace(/(\/\/.*)$/gm, '<span class="tok-c">$1</span>').replace(/(&#39;|'|`)(.*?)\1/g, '<span class="tok-s">$1$2$1</span>').replace(/\b(const|let|function|return|if|else|for|of|await|async|new|true|false)\b/g, '<span class="tok-x">$1</span>').replace(/\.([a-zA-Z]+)(?=\()/g, '.<span class="tok-k">$1</span>');
 }
 const LANG = { html: 'HTML', css: 'CSS', js: 'JavaScript', git: 'Терминал' };
 /* glossary: dotted terms with one-line explanations */
 const GLOSSARY = [
+  ['компонент[а-яё]*', 'Компонент', 'Кусок страницы в отдельном файле: шапка, подвал, секция. Его пишут один раз и вставляют на разные страницы строкой @@include.'],
   ['главн[а-яё]* ос[а-яё]*', 'Главная ось', 'Направление, в котором flex ставит элементы друг за другом. При flex-direction: row это горизонталь, при column — вертикаль. Вдоль этой линии работает justify-content.'],
   ['поперечн[а-яё]* ос[а-яё]*', 'Поперечная ось', 'Линия под прямым углом к главной оси. Если элементы идут слева направо, поперечная ось — сверху вниз. Вдоль неё работает align-items.'],
   ['блочн[а-яё]* модел[а-яё]*', 'Блочная модель', 'Правило, по которому браузер считает размер любого элемента. Он складывается из четырёх слоёв: содержимое, внутренний отступ (padding), рамка (border) и внешний отступ (margin).'],
@@ -1508,11 +1724,125 @@ git push   # повторить` },
 git add .
 git commit -m "Решила конфликт"` },
   ]},
+  gulp: { name: 'Gulp', badge: '@@', desc: 'Компоненты через @@include и передача им значений: класса и заголовка.', lang: 'html', items: [
+    { t: 'Зачем вообще компоненты', d: 'Шапка одинаковая на всех страницах. Без компонента её пришлось бы копировать в каждый файл и потом править везде. С компонентом правите один файл, а gulp сам вставит его на все страницы.', tags: ['компонент', 'include', 'шапка'], cat: 'Основы', code:
+`<!-- src/index.html -->
+@@include('blocks/header.html')
+
+<!-- src/events.html -->
+@@include('blocks/header.html')
+
+<!-- шапка одна на весь сайт, правим её в src/blocks/header.html -->` },
+    { t: 'Передать значение в компонент', d: 'После пути к файлу ставится запятая и фигурные скобки. Внутри пары «имя: значение». Значение появится в компоненте там, где написано @@имя.', tags: ['параметр', 'передать', 'class', 'title', '@@include'], cat: 'Основы', code:
+`@@include('sections/events.html', {
+  "class": "home__events",
+  "title": "Мероприятия"
+})` },
+    { t: 'Принять значение в компоненте', d: 'В компоненте на месте значения пишем @@ и имя. Это пустая клеточка: gulp заменит её на то, что передала страница.', tags: ['@@class', '@@title', 'пропуск', 'компонент'], cat: 'Основы', code:
+`<!-- src/sections/events.html -->
+<section class="@@class events">
+  <h2 class="section-title events__title">@@title</h2>
+</section>
+
+<!-- после gulp на главной получится: -->
+<section class="home__events events">
+  <h2 class="section-title events__title">Мероприятия</h2>
+</section>` },
+    { t: 'Почему класс места передаём снаружи', d: 'home__events — элемент блока home. Он отвечает за место секции на главной, например за отступ сверху. На странице мероприятий место другое, и отступ другой. Если вписать home__events прямо в компонент, он попадёт на все страницы. Поэтому компонент оставляет клеточку, а класс места вписывает страница.', tags: ['бэм', 'микс', 'home__events', 'место'], cat: 'Основы', code:
+`<!-- так не надо: класс главной окажется и на странице мероприятий -->
+<section class="home__events events">
+
+<!-- так правильно: место решает страница -->
+<section class="@@class events">` },
+    { t: 'Отступы в LESS: свой файл на страницу', d: 'Стили каждой страницы лежат в своём файле: home.less для index.html, events.less для events.html. Знак & подставляет имя родителя: &__events внутри .home превращается в .home__events. Главный style.less подключает оба файла.', tags: ['less', 'margin', 'отступ', '&', 'import', 'home.less', 'events.less'], cat: 'Основы', lang: 'css', code:
+`/* src/less/home.less */
+.home {
+  &__events {         /* & = .home → .home__events */
+    margin-top: 20px;
+  }
+}
+
+/* src/less/events.less */
+.afisha {
+  &__events {         /* → .afisha__events */
+    margin-top: 40px;
+  }
+}
+
+/* src/less/style.less: собирает всё в один css/style.css */
+@import 'home';
+@import 'events';` },
+    { t: 'Свой заголовок вкладки через @@title', d: 'Так же передают текст в head: сам head один на весь сайт, а <title> у каждой страницы свой.', tags: ['title', 'head', 'вкладка'], cat: 'Основы', code:
+`<!-- src/index.html -->
+@@include('blocks/head.html', {"title": "Lenni ART — главная"})
+
+<!-- src/blocks/head.html -->
+<head>
+  <meta charset="UTF-8">
+  <title>@@title</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>` },
+    { t: 'Установить gulp', d: 'Один раз в папке проекта. gulp-file-include отвечает за @@include, gulp-less превращает LESS в CSS.', tags: ['npm', 'установка', 'install'], cat: 'Настройка', lang: 'git', code:
+`npm init -y
+npm i -D gulp gulp-file-include gulp-less` },
+    { t: 'gulpfile.js', d: 'Берём страницы из src, вставляем компоненты и кладём готовые страницы в корень проекта, рядом с папкой src. Блоки лежат в src/blocks, секции в src/sections, поэтому src/*.html их не трогает: отдельными страницами они не станут.', tags: ['gulpfile', 'fileInclude', 'watch', 'dest'], cat: 'Настройка', lang: 'js', code:
+`const { src, dest, watch, series, parallel } = require('gulp');
+const fileInclude = require('gulp-file-include');
+const less = require('gulp-less');
+
+function html() {
+  return src('src/*.html')              // только страницы
+    .pipe(fileInclude({ prefix: '@@', basepath: '@file' }))
+    .pipe(dest('./'));                   // index.html и events.html в корне
+}
+
+function styles() {
+  return src('src/less/style.less')
+    .pipe(less())
+    .pipe(dest('./css'));
+}
+
+function watcher() {
+  watch('src/**/*.html', html);         // поменяли компонент: пересобрать страницы
+  watch('src/less/**/*.less', styles);
+}
+
+exports.default = series(parallel(html, styles), watcher);` },
+    { t: 'Запустить сборку', d: 'gulp соберёт сайт и будет следить за изменениями. В браузере открываем собранные страницы из корня проекта.', tags: ['npx', 'gulp', 'запуск'], cat: 'Настройка', lang: 'git', code:
+`npx gulp
+# открывать index.html из корня, а не src/index.html` },
+    { t: 'В браузере видно @@class', d: 'Значение не передали, и gulp оставил клеточку как есть. Добавьте "class" в @@include на этой странице.', tags: ['ошибка', '@@class', 'не заменилось'], cat: 'Ошибки', code:
+`<!-- забыли class: -->
+@@include('sections/events.html', {"title": "Мероприятия"})
+<!-- в собранной странице получилось class="@@class events" -->
+
+<!-- исправили: -->
+@@include('sections/events.html', {"class": "home__events", "title": "Мероприятия"})` },
+    { t: 'Ошибка JSON: Unexpected token', d: 'Внутри фигурных скобок только двойные кавычки, и после последней пары нет запятой. Одинарные кавычки бывают только вокруг пути к файлу.', tags: ['ошибка', 'json', 'кавычки', 'unexpected'], cat: 'Ошибки', code:
+`<!-- ошибка: одинарные кавычки и лишняя запятая -->
+@@include('sections/events.html', {'class': 'home__events',})
+
+<!-- правильно -->
+@@include('sections/events.html', {"class": "home__events"})` },
+    { t: 'На странице текстом написано @@include', d: 'Открыт файл из src. Это исходник, gulp его не меняет. Откройте собранный файл из корня проекта и проверьте, что gulp запущен.', tags: ['ошибка', 'src', 'сборка'], cat: 'Ошибки', code:
+`src/index.html    ← пишем здесь, в браузере не открываем
+index.html        ← собрал gulp, это открываем в браузере` },
+    { t: 'Класс передан, а отступа нет', d: 'Сравните буква в букву класс в @@include и селектор в LESS: два подчёркивания, тот же блок. Потом проверьте, что gulp пересобрал css.', tags: ['ошибка', 'отступ', 'margin', 'опечатка'], cat: 'Ошибки', code:
+`<!-- в @@include -->
+"class": "home_events"      <!-- одно подчёркивание -->
+
+/* в LESS */
+.home { &__events { … } }   /* а здесь два: .home__events */` },
+    { t: 'Компонент не найден: ENOENT', d: 'Путь в @@include считается от файла страницы. Для src/index.html пишем sections/events.html, без src/ в начале.', tags: ['ошибка', 'путь', 'enoent', 'basepath'], cat: 'Ошибки', code:
+`<!-- в src/index.html -->
+@@include('src/sections/events.html')   <!-- ошибка: src/ лишний -->
+@@include('sections/events.html')       <!-- правильно -->` },
+  ]},
 };
 const BEM_CARD = { name: 'БЭМ', badge: 'B--M', desc: 'Макет лендинга: нажмите на любую часть, и появится разбор её классов.' };
 
 /* ================= ROUTING ================= */
-const VIEWS = ['home', 'bem', 'html', 'css', 'js', 'git'];
+const VIEWS = ['home', 'bem', 'html', 'css', 'js', 'git', 'gulp'];
 function show(view, focusCard) {
   if (!VIEWS.includes(view)) view = 'home';
   $$('[data-view]').forEach(v => v.hidden = v.dataset.view !== view);
@@ -1533,8 +1863,8 @@ document.addEventListener('click', e => {
 
 /* ================= HOME ================= */
 const choice = $('#choice');
-const ORDER = ['git', 'html', 'css', 'bem', 'js'];
-const LIVE = { bem: 'кликабельный макет', html: 'карта тегов', css: 'песочница flex и grid', js: 'живое меню', git: 'симулятор коммитов' };
+const ORDER = ['git', 'html', 'css', 'bem', 'gulp', 'js'];
+const LIVE = { bem: 'кликабельный макет', html: 'карта тегов', css: 'песочница flex и grid', js: 'живое меню', git: 'симулятор коммитов', gulp: 'редактор как в VS Code' };
 ORDER.forEach((key, i) => {
   const s = key === 'bem' ? BEM_CARD : SHEETS[key];
   const li = document.createElement('li');
@@ -1595,13 +1925,13 @@ function renderCards(key, filter) {
     const c = document.createElement('article');
     c.className = 'cheat'; c.id = `${key}-${i}`;
     c.innerHTML = `<h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>`;
-    c.append(codebox(it.code, s.lang));
+    c.append(codebox(it.code, it.lang || s.lang));
     termify(c);
     target.append(c);
   });
 }
 Object.keys(SHEETS).forEach(k => renderCards(k));
-[['css', '#cssFilter'], ['js', '#jsFilter'], ['git', '#gitFilter']].forEach(([key, sel]) => {
+[['css', '#cssFilter'], ['js', '#jsFilter'], ['git', '#gitFilter'], ['gulp', '#gulpFilter']].forEach(([key, sel]) => {
   ['Все', ...new Set(SHEETS[key].items.map(i => i.cat).filter(c => c !== 'Начало'))].forEach(c => {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = c; b.setAttribute('aria-pressed', c === 'Все');
@@ -2147,6 +2477,242 @@ $('#inspClose').addEventListener('click', () => $('#inspector').classList.add('i
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#inspector').classList.add('inspector--hidden'); });
 inspect($('.header__login', site));
 if (matchMedia('(max-width: 1100px)').matches) $('#inspector').classList.add('inspector--hidden');
+
+/* ================= GULP: template with a blank ================= */
+$$('[data-card]').forEach(inp => inp.addEventListener('input', () => {
+  inp.size = Math.max(1, inp.value.length);
+  $$('[data-card]').forEach(x => x.classList.remove('gp-in--hint'));
+  $('#gpCard' + inp.dataset.card).textContent = inp.value;
+}));
+
+/* ================= GULP: VS Code-like editor ================= */
+/* one state object; files are functions of it, so every pane redraws from the same values */
+const vsc = $('#vsc');
+const GP_PAGES = { index: { file: 'index.html', block: 'home', other: 'afisha', less: 'home.less', title: 'Lenni ART' }, events: { file: 'events.html', block: 'afisha', other: 'home', less: 'events.less', title: 'Афиша — Lenni ART' } };
+const GP_LESS = { home: 'home.less', afisha: 'events.less' };
+const GP_START = () => ({ index: { cls: 'home__events', title: 'Мероприятия', omit: false }, events: { cls: 'afisha__events', title: 'Ближайшие мероприятия', omit: false } });
+const gp = { p: GP_START(), m: { home: 20, afisha: 40 }, page: 'index', step: 0, focus: 1, hl: [[], []], view: 'page', hlView: [], touched: false,
+  groups: [{ tabs: ['src/index.html', 'src/events.html'], on: 'src/index.html' }, { tabs: ['src/sections/events.html', 'src/less/home.less', 'src/less/events.less'], on: 'src/sections/events.html' }] };
+
+const gpHead = pg => ['<!DOCTYPE html>', '<html lang="ru">', '<head>', '  <meta charset="UTF-8">', `  <title>${GP_PAGES[pg].title}</title>`, '  <link rel="stylesheet" href="css/style.css">', '</head>', '<body>'];
+const gpInc = pg => ['      <!-- секция «Мероприятия» + два значения для неё -->', "      @@include('sections/events.html', {",
+  ...(gp.p[pg].omit ? [] : ['        "class": "{in:class}",']), '        "title": "{in:title}"', '      })'];
+const gpSrc = pg => [...gpHead(pg), "  @@include('blocks/header.html')", '  <main class="main">', `    <div class="${GP_PAGES[pg].block}">`,
+  pg === 'index' ? "      @@include('sections/hero.html')" : '      <h1 class="afisha__title">Афиша</h1>',
+  ...gpInc(pg), '    </div>', '  </main>', "  @@include('blocks/footer.html')", '</body>', '</html>'];
+/* what the browser receives after gulp: shown in the «Элементы» tab, like DevTools */
+const gpBuilt = pg => ['<body>', '  <header class="header">…</header>  <!-- из header.html -->', '  <main class="main">', `    <div class="${GP_PAGES[pg].block}">`,
+  pg === 'index' ? '      <section class="home__hero hero">…</section>  <!-- из hero.html -->' : '      <h1 class="afisha__title">Афиша</h1>',
+  '      <!-- ↓ из events.html: клеточки уже заполнены -->', '      <section class="{val:class} events">', '        <h2 class="section-title events__title">{val:title}</h2>',
+  '        <div class="slider events__slider">…</div>', '      </section>', '    </div>', '  </main>', '  <footer class="footer">…</footer>  <!-- из footer.html -->', '</body>'];
+const gpLessFile = (b, name) => [`/* ${name}: отступы на странице ${b === 'home' ? 'index.html' : 'events.html'} */`, '', `.${b} {`, `  &__events {         /* & = .${b} → .${b}__events */`, `    margin-top: {m:${b}}px;`, '  }', '}'];
+const GP_FILES = {
+  'src/index.html': { lang: 'html', page: 'index', lines: () => gpSrc('index') },
+  'src/events.html': { lang: 'html', page: 'events', lines: () => gpSrc('events') },
+  'src/blocks/header.html': { lang: 'html', lines: () => ['<!-- Шапка одинаковая на всех страницах. -->', '<!-- Клеточек нет, передавать ничего не нужно. -->', '<header class="header">', '  <a class="header__logo" href="index.html">Lenni ART</a>', '  <nav class="header__nav">…</nav>', '</header>'] },
+  'src/sections/hero.html': { lang: 'html', lines: () => ['<!-- Первый экран бывает только на главной, -->', '<!-- поэтому класс места home__hero можно написать сразу. -->', '<section class="home__hero hero">', '  <h1 class="hero__title">Lenni ART</h1>', '</section>'] },
+  'src/sections/events.html': { lang: 'html', lines: () => ['<!-- Секция-компонент «Мероприятия» -->', '<!-- @@class и @@title — пустые клеточки, -->', '<!-- их заполнит страница -->',
+    '<section class="{slot:class} events">', '  <h2 class="section-title events__title">{slot:title}</h2>', '  <div class="slider events__slider">', '    <article class="event-card">…</article>', '    <article class="event-card">…</article>', '    <article class="event-card">…</article>', '  </div>', '</section>'] },
+  'src/blocks/footer.html': { lang: 'html', lines: () => ['<!-- Подвал тоже одинаковый везде: клеточек нет. -->', '<footer class="footer">', '  <nav class="footer__nav">…</nav>', '  <span class="footer__copy">© Millennials 2025</span>', '</footer>'] },
+  'src/less/home.less': { lang: 'css', less: 'home', lines: () => gpLessFile('home', 'home.less') },
+  'src/less/events.less': { lang: 'css', less: 'afisha', lines: () => gpLessFile('afisha', 'events.less') },
+  'src/less/style.less': { lang: 'css', lines: () => ['/* Главный файл стилей: собирает остальные в один css/style.css */', '', "@import 'home';", "@import 'events';"] },
+};
+const GP_TREE = [
+  [0, 'lenni-art', 1], [1, 'src', 1],
+  [2, 'blocks', 1, 'шапка и подвал'], [3, 'src/blocks/footer.html'], [3, 'src/blocks/header.html'],
+  [2, 'less', 1, 'стили страниц'], [3, 'src/less/events.less', 0, 'events.html'], [3, 'src/less/home.less', 0, 'index.html'], [3, 'src/less/style.less'],
+  [2, 'sections', 1, 'секции'], [3, 'src/sections/events.html', 0, '@@class', 1], [3, 'src/sections/hero.html'],
+  [2, 'src/events.html', 0, 'страница'], [2, 'src/index.html', 0, 'страница'],
+];
+const gpIco = p => { const e = p.split('.').pop(); return `<span class="vsc__ico ico-${e}">${{ html: '&lt;&gt;', less: '{}', css: '#', js: 'JS' }[e]}</span>`; };
+$('#gpTree').innerHTML = '<div class="vsc__side-h">Проводник</div>' + GP_TREE.map(([d, p, dir, note, tag]) => {
+  const n = note ? `<span class="vsc__note${tag ? ' vsc__note--tag' : ''}">${esc(note)}</span>` : '';
+  return dir ? `<div class="vsc__row vsc__row--dir" style="--d:${d}"><span class="vsc__ico ico-dir">▾</span>${p}${n}</div>`
+    : `<button class="vsc__row" type="button" style="--d:${d}" data-gp-open="${p}">${gpIco(p)}${p.split('/').pop()}${n}</button>`;
+}).join('');
+
+/* tokens {kind:name} survive hl() as \u0001N\u0002 and become inputs or coloured marks afterwards */
+function gpTok(kind, name, pg) {
+  const st = pg && gp.p[pg];
+  const input = (val, attrs, cls) => `<input class="gp-in ${cls}${gp.touched ? '' : ' gp-in--hint'}" ${attrs} value="${esc(String(val))}" size="${Math.max(1, String(val).length)}" spellcheck="false" autocomplete="off">`;
+  if (kind === 'in') return input(st[name === 'class' ? 'cls' : 'title'], `data-gp="${name}" data-page="${pg}" aria-label="${name}"`, `gp-v--${name}`);
+  if (kind === 'slot') return `<mark class="gp-v gp-v--${name} gp-slot">@@${name}</mark>`;
+  if (kind === 'val') {
+    if (name === 'class' && st.omit) return '<mark class="gp-v gp-bad">@@class</mark>';
+    return `<mark class="gp-v gp-v--${name}">${esc(name === 'class' ? st.cls : st.title)}</mark>`;
+  }
+  if (kind === 'm') return input(gp.m[name], `data-gp="m" data-block="${name}" inputmode="numeric" aria-label="margin-top .${name}__events"`, 'gp-v--m');
+  return '';
+}
+function gpLine(raw, lang, pg) {
+  const toks = [];
+  const s = raw.replace(/\{(\w+):(\w+)\}/g, (_, k, n) => (toks.push([k, n]), `\u0001${toks.length - 1}\u0002`));
+  return hl(s, lang).replace(/\u0001(\d+)\u0002/g, (_, i) => gpTok(toks[i][0], toks[i][1], pg));
+}
+const gpCode = (lines, lang, pg, hls) => `<div class="vsc__lines">${lines.map((ln, n) => `<div class="vsc__ln${hls.some(h => ln.includes(h)) ? ' vsc__ln--hl' : ''}"><i>${n + 1}</i><span>${gpLine(ln, lang, pg)}</span></div>`).join('')}</div>`;
+function gpGroup(i) {
+  const g = gp.groups[i], f = GP_FILES[g.on];
+  $$('.vsc__group', vsc)[i].innerHTML = `<div class="vsc__tabs" role="tablist">${g.tabs.map(t => `<button class="vsc__tab" type="button" role="tab" aria-selected="${t === g.on}" data-gp-open="${t}">${gpIco(t)}${t.split('/').pop()}<small>${t.split('/').slice(-2, -1)[0]}</small></button>`).join('')}</div>
+    <div class="vsc__crumbs">${g.on.split('/').join(' › ')}</div>
+    <div class="vsc__code">${gpCode(f.lines(), f.lang, f.page, gp.hl[i])}</div>`;
+}
+/* switching page swaps the page file and its own LESS file in the open tabs */
+function gpSetPage(pg) {
+  gp.page = pg;
+  const swap = t => t.replace(/^src\/(index|events)\.html$/, `src/${GP_PAGES[pg].file}`).replace(/^src\/less\/(home|events)\.less$/, `src/less/${GP_PAGES[pg].less}`);
+  gp.groups.forEach(g => { g.on = swap(g.on); if (!g.tabs.includes(g.on)) g.tabs.push(g.on); });
+}
+const GP_PINNED = ['src/index.html', 'src/events.html', 'src/sections/events.html', 'src/less/home.less', 'src/less/events.less'];
+function gpOpen(path, hl) {
+  const i = /^src\/[^/]+\.html$/.test(path) ? 0 : 1, g = gp.groups[i], f = GP_FILES[path];
+  if (!g.tabs.includes(path)) { g.tabs.push(path); if (g.tabs.length > 5) g.tabs.splice(g.tabs.findIndex(t => !GP_PINNED.includes(t)), 1); }
+  g.on = path; gp.focus = i; gp.hl[i] = hl || [];
+  const pg = f.page || (f.less && Object.keys(GP_PAGES).find(k => GP_PAGES[k].block === f.less));
+  if (pg && pg !== gp.page) gpSetPage(pg);
+}
+
+/* which LESS rule (if any) the passed class hits */
+function gpMatch(pg) {
+  const st = gp.p[pg], own = GP_PAGES[pg].block;
+  if (st.omit) return { kind: 'omit', m: 0 };
+  const cls = st.cls.trim().split(/\s+/).filter(Boolean);
+  if (!cls.length) return { kind: 'empty', m: 0 };
+  const hit = ['home', 'afisha'].find(b => cls.includes(b + '__events'));
+  if (!hit) return { kind: 'miss', m: 0 };
+  return { kind: hit === own ? 'ok' : 'foreign', m: gp.m[hit], block: hit };
+}
+const gpClassAttr = st => st.omit ? '@@class events' : (st.cls.trim() ? st.cls.trim() + ' events' : 'events');
+function gpPreview() {
+  const pg = gp.page, st = gp.p[pg], mt = gpMatch(pg);
+  $('#gpUrl').textContent = 'localhost:3000/' + GP_PAGES[pg].file;
+  $$('#gpView button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pane === gp.view));
+  $('#gpSite').hidden = gp.view !== 'page';
+  $('#gpEl').hidden = gp.view !== 'code';
+  $('#gpEl').innerHTML = gpCode(gpBuilt(pg), 'html', pg, gp.hlView);
+  $('#gpSite').innerHTML = `<div class="gp-site__bar"><span>Lenni ART</span><span>шапка · header.html</span></div>
+    <div class="gp-site__page" data-label='<div class="${GP_PAGES[pg].block}">'>
+      ${pg === 'index' ? '<div class="gp-site__hero">первый экран · home__hero</div>' : '<div class="gp-site__h1">Афиша</div>'}
+      <section class="gp-site__events" style="--m:${mt.m}px">
+        ${mt.m ? `<span class="gp-ruler"><span>margin-top: ${mt.m}px</span></span>` : ''}
+        <code class="gp-site__cls">class="${esc(gpClassAttr(st))}"${mt.m ? '' : ' <span class="gp-site__warn">← отступа нет</span>'}</code>
+        <div class="gp-site__plate">${esc(st.title) || '&nbsp;'}</div>
+        <div class="gp-site__cards"><i></i><i></i><i></i></div>
+      </section>
+    </div>
+    <div class="gp-site__bar"><span>© Millennials</span><span>подвал · footer.html</span></div>`;
+}
+
+const GP_STEPS = [
+  { name: 'Шаг 1 из 4. Страница', go: (f) => { gp.view = 'page'; gpOpen('src/sections/events.html'); gpOpen('src/' + f, ["events.html', {", '"class"', '"title"', '      })']); },
+    text: (st, f) => `Это страница src/${f}. Строка @@include говорит gulp: «вставь сюда компонент events.html». А в фигурных скобках лежит посылка для компонента: class = «${st.cls}», title = «${st.title}».` },
+  { name: 'Шаг 2 из 4. Компонент', go: () => { gp.view = 'page'; gpOpen('src/sections/events.html', ['{slot:class}', '{slot:title}']); },
+    text: () => 'Это сам компонент, справа. Вместо класса в нём написано @@class, вместо заголовка @@title. Это пустые клеточки, как в анкете «Имя: ____». Компонент не знает, на какой странице окажется, поэтому клеточки заполняет та страница, которая его вставила.' },
+  { name: 'Шаг 3 из 4. Gulp собрал страницу', go: () => { gp.view = 'code'; gp.hlView = ['{val:class}', '{val:title}']; },
+    text: (st) => `Gulp открыл компонент и сделал «найти и заменить»: @@class → ${st.cls}, @@title → ${st.title}. Внизу, во вкладке «Элементы», видно, какой HTML получил браузер. Больше ничего не произошло: значение просто переехало из одного файла в другой.` },
+  { name: 'Шаг 4 из 4. LESS даёт отступ', go: (f, b) => { gp.view = 'page'; gp.hlView = []; gp.hl[0] = []; gpOpen('src/less/' + GP_LESS[b], [`.${b} {`, `{m:${b}}`]); },
+    text: (st, f, b) => `Теперь у секции есть класс ${st.cls}. В ${GP_LESS[b]} для .${b}__events написано margin-top: ${gp.m[b]}px. Браузер нашёл совпадение и отодвинул секцию — смотрите оранжевую линейку в окне браузера внизу.` },
+];
+function gpExplain() {
+  const box = $('#gpExplain'), pg = gp.page, st = gp.p[pg], f = GP_PAGES[pg].file, own = GP_PAGES[pg].block;
+  if (gp.step) { const s = GP_STEPS[gp.step - 1]; box.innerHTML = `<p><b>${s.name}.</b> ${esc(s.text(st, f, own))}</p>`; return; }
+  const mt = gpMatch(pg), cls = esc(st.cls.trim());
+  const chip = (head, body, mod = '') => `<span class="gp-chain__i${mod}">${head ? `<small>${head}</small>` : ''}<span>${body}</span></span>`;
+  const valHtml = st.omit ? '<mark class="gp-v gp-bad">@@class</mark>' : `<mark class="gp-v gp-v--class">${cls}</mark>`;
+  const less = mt.block ? `.${mt.block}__events { margin-top: ${mt.m}px }` : 'подходящего правила нет';
+  const text = {
+    ok: `Значение «${cls}» просто переехало со страницы в компонент, на место @@class. Для этого класса в ${GP_LESS[mt.block]} есть правило, поэтому секция отодвинулась на ${mt.m}px.`,
+    omit: 'Значение не передали, и gulp оставил @@class как есть. Такого класса в LESS нет, поэтому и отступа нет. Нажмите «Вернуть class».',
+    empty: 'Значение пустое: от @@class ничего не осталось, у секции один класс events. Отступа нет.',
+    miss: `Передали «${cls}», а в LESS описаны только .home__events (home.less) и .afisha__events (events.less). Буквы не совпали, поэтому отступа нет. Частая причина — одно подчёркивание вместо двух.`,
+    foreign: `Отступ есть, но взят из ${GP_LESS[mt.block]}, из правила для .${mt.block}__events. По БЭМ элемент ${mt.block}__… живёт только внутри блока .${mt.block}, а на этой странице главный блок .${own}. Передайте ${own}__events.`,
+  }[mt.kind];
+  box.innerHTML = `<div class="gp-chain">${chip('src/' + f, st.omit ? '"class" не передали' : `"class": "<mark class="gp-v gp-v--class">${cls}</mark>"`)}<i>→</i>${chip('браузер получил', `class="${valHtml} events"`)}<i>→</i>${chip(mt.block ? GP_LESS[mt.block] : 'less', less)}<i>→</i>${chip('', mt.m ? `✓ отступ ${mt.m}px` : '✕ отступа нет', mt.m ? ' gp-chain__i--ok' : ' gp-chain__i--bad')}</div><p>${text}</p>`;
+}
+function gpRender(skip) {
+  [0, 1].forEach(i => i !== skip && gpGroup(i));
+  const act = gp.groups[gp.focus].on;
+  $$('#gpTree [data-gp-open]').forEach(b => b.setAttribute('aria-current', b.dataset.gpOpen === act));
+  $$('#gpPage button').forEach(b => b.setAttribute('aria-pressed', b.dataset.page === gp.page));
+  $('#gpOmit').textContent = gp.p[gp.page].omit ? 'Вернуть class' : 'Стереть class';
+  $('#gpStep').textContent = !gp.step ? '▶ По шагам' : gp.step < GP_STEPS.length ? 'Дальше →' : 'Сначала ↺';
+  $('#gpAll').hidden = !gp.step;
+  gpPreview(); gpExplain();
+}
+
+/* terminal: a pretend `gulp watch` that reports each rebuild */
+const gpTime = () => `<span class="t-time">[${new Date().toTimeString().slice(0, 8)}]</span> `;
+function gpTerm(lines) {
+  const t = $('#gpTerm');
+  t.insertAdjacentHTML('beforeend', lines.map(l => `<div>${l}</div>`).join(''));
+  while (t.children.length > 40) t.firstChild.remove();
+  t.scrollTop = t.scrollHeight;
+}
+const gpDirty = new Set();
+let gpTimer;
+function gpChanged(what) { gpDirty.add(what); clearTimeout(gpTimer); gpTimer = setTimeout(gpFlush, 450); }
+function gpFlush() {
+  gpDirty.forEach(k => {
+    if (k in GP_LESS) {
+      gpTerm([gpTime() + `Изменён src/less/${GP_LESS[k]} → <span class="t-ok">собрала</span> css/style.css`, `<span class="t-sub">  .${k}__events { margin-top: ${gp.m[k]}px }</span>`]);
+      return;
+    }
+    const st = gp.p[k], f = GP_PAGES[k].file;
+    gpTerm([gpTime() + `Изменён src/${f} → <span class="t-ok">собрала</span> ${f}`,
+      st.omit ? '<span class="t-bad">  @@class → не передали, оставила как есть</span>' : `<span class="t-sub">  @@class → "${esc(st.cls)}"</span>`,
+      `<span class="t-sub">  @@title → "${esc(st.title)}"</span>`]);
+  });
+  gpDirty.clear();
+}
+
+vsc.addEventListener('input', e => {
+  const t = e.target.closest('.gp-in'); if (!t) return;
+  if (!gp.touched) { gp.touched = true; $$('.gp-in--hint', vsc).forEach(x => x.classList.remove('gp-in--hint')); }
+  if (t.dataset.gp === 'm') { t.value = t.value.replace(/\D/g, '').slice(0, 3); gp.m[t.dataset.block] = +t.value || 0; gpChanged(t.dataset.block); }
+  else { gp.p[t.dataset.page][t.dataset.gp === 'class' ? 'cls' : 'title'] = t.value; gpChanged(t.dataset.page); }
+  t.size = Math.max(1, t.value.length);
+  gp.step = 0;
+  gpRender($$('.vsc__group', vsc).indexOf(t.closest('.vsc__group')));
+});
+vsc.addEventListener('click', e => {
+  const v = e.target.closest('#gpView [data-pane]');
+  if (v) { gp.view = v.dataset.pane; gpPreview(); return; }
+  const b = e.target.closest('[data-gp-open]'); if (!b) return;
+  gp.step = 0; gp.hl = [[], []]; gp.hlView = [];
+  gpOpen(b.dataset.gpOpen); gpRender();
+});
+$('#gpPage').addEventListener('click', e => {
+  const b = e.target.closest('[data-page]'); if (!b) return;
+  gp.step = 0; gp.hl = [[], []]; gp.hlView = []; gpSetPage(b.dataset.page); gpRender();
+});
+$('#gpTry').addEventListener('click', e => {
+  const b = e.target.closest('[data-try]'); if (!b) return;
+  const pg = gp.page, st = gp.p[pg], own = GP_PAGES[pg].block;
+  if (b.dataset.try === 'omit') st.omit = !st.omit;
+  if (b.dataset.try === 'typo') Object.assign(st, { omit: false, cls: own + '_events' });
+  if (b.dataset.try === 'foreign') Object.assign(st, { omit: false, cls: GP_PAGES[pg].other + '__events' });
+  if (b.dataset.try === 'reset') { gp.p[pg] = GP_START()[pg]; gp.m = { home: 20, afisha: 40 }; }
+  gp.step = 0; gp.hlView = [];
+  gpOpen('src/' + GP_PAGES[pg].file, ['"class"']);
+  gpChanged(pg); gpRender();
+});
+function gpRunStep() {
+  const pg = gp.page, f = GP_PAGES[pg].file;
+  GP_STEPS[gp.step - 1].go(f, GP_PAGES[pg].block);
+  gpRender();
+  if (gp.step === 3) { const g = $('#gpEl'); g.classList.add('vsc__group--pop'); setTimeout(() => g.classList.remove('vsc__group--pop'), 900); }
+  if (gp.step === 4) { const s = $('#gpSite'); s.classList.remove('gp-site--pulse'); void s.offsetWidth; s.classList.add('gp-site--pulse'); }
+}
+$('#gpStep').addEventListener('click', () => {
+  if (!gp.step || gp.step === GP_STEPS.length) {
+    if (gpMatch(gp.page).kind !== 'ok') { gp.p[gp.page] = GP_START()[gp.page]; gpChanged(gp.page); }
+    gp.step = 1;
+  } else gp.step++;
+  gpRunStep();
+});
+$('#gpAll').addEventListener('click', () => { gp.step = 0; gp.hl = [[], []]; gp.hlView = []; gp.view = 'page'; gpRender(); });
+gpTerm(['<span class="t-p">$</span> npx gulp', gpTime() + "Starting 'default'...", gpTime() + '<span class="t-ok">Собрала</span> index.html, events.html и css/style.css', gpTime() + 'Слежу за src/. Поменяйте значение в рамке, и я пересоберу']);
+gpRender();
 
 /* start */
 $$('.view-head p, .widget__head p').forEach(termify);
