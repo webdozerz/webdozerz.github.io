@@ -14,6 +14,7 @@ export default defineNuxtConfig({
     // Сайт живёт в корне домена andryushov.me (и webdozerz.github.io).
     baseURL: "/",
     head: {
+      meta: [{ name: "yandex-verification", content: "cf97c6f3d0017c25" }],
       link: [
         { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
         { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
