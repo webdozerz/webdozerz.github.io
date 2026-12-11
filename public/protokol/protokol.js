@@ -39,7 +39,7 @@ document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
 document.querySelectorAll("[data-gallery]").forEach((gallery) => {
   const nav = document.querySelector(`[data-gallery-nav="${gallery.id}"]`);
   if (!nav) return;
-  const step = () => (gallery.querySelector("figure")?.offsetWidth || 230) + 20;
+  const step = () => (gallery.querySelector("figure")?.offsetWidth || 220) + 22;
   nav.querySelector("[data-prev]")?.addEventListener("click", () => gallery.scrollBy({ left: -step(), behavior: "smooth" }));
   nav.querySelector("[data-next]")?.addEventListener("click", () => gallery.scrollBy({ left: step(), behavior: "smooth" }));
 });

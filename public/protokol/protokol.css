@@ -252,8 +252,9 @@ p { margin: 0; }
 .gallery {
   display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
   padding: 44px 20px 28px; margin: 0 -20px;
-  scrollbar-width: thin;
+  scrollbar-width: none; /* листают стрелками, свайпом и клавиатурой */
 }
+.gallery::-webkit-scrollbar { display: none; }
 @media (min-width: 768px) { .gallery { padding: 48px 32px 28px; margin: 0 -32px; } }
 .gallery figure { margin: 0; flex: none; width: 220px; scroll-snap-align: start; }
 .gallery .phone { max-width: none; border-radius: 34px; padding: 6px; }
