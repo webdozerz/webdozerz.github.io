@@ -79,7 +79,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-2); }
 :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
@@ -206,8 +206,8 @@ p { margin: 0; }
 .hero__visual { position: relative; display: flex; justify-content: center; min-height: 420px; }
 .hero__visual .phone { max-width: 290px; z-index: 2; }
 .hero__visual .phone--back { position: absolute; max-width: 250px; z-index: 1; opacity: .95; }
-.hero__visual .phone--l { left: 50%; transform: translate(-118%, 40px) rotate(-7deg); }
-.hero__visual .phone--r { right: 50%; transform: translate(118%, 40px) rotate(7deg); }
+.hero__visual .phone--l { left: 50%; transform: translate(-108%, 40px) rotate(-7deg); }
+.hero__visual .phone--r { right: 50%; transform: translate(108%, 40px) rotate(7deg); }
 @media (max-width: 520px) {
   .hero__visual .phone { max-width: 240px; }
   .hero__visual .phone--back { max-width: 200px; }
@@ -223,13 +223,13 @@ p { margin: 0; }
 }
 .float small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
 .float .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 20%, transparent); flex: none; }
-.float--a { left: 0; top: 18%; }
+.float--a { left: 0; top: 6%; }
 .float--b { right: 0; bottom: 14%; }
 .float .moon { color: var(--night); width: 18px; height: 18px; }
 @media (max-width: 899px) { .float--a { left: 2%; } .float--b { right: 2%; } }
 
 /* ── Ситуации (для кого) ─────────────────────────────── */
-.chips { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.chips { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .chip { display: flex; gap: 14px; align-items: flex-start; padding: 20px; }
 .chip__ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
 .chip__ic svg { width: 22px; height: 22px; }
@@ -294,7 +294,7 @@ p { margin: 0; }
 .gallery-nav svg { width: 20px; height: 20px; }
 
 /* ── Данные только у вас ─────────────────────────────── */
-.privacy-band { background: #0e1424; color: #e9edf7; position: relative; overflow: hidden; }
+.privacy-band { background: #0e1424; color: #e9edf7; position: relative; overflow: hidden; border-block: 1px solid rgba(143, 176, 255, .12); }
 .privacy-band::before {
   content: ""; position: absolute; inset: auto -10% -40% auto; width: 60vw; max-width: 700px; aspect-ratio: 1;
   background: radial-gradient(closest-side, rgba(80, 120, 255, .28), transparent); pointer-events: none;
