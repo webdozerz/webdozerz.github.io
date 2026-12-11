@@ -43,3 +43,31 @@ document.querySelectorAll("[data-gallery]").forEach((gallery) => {
   nav.querySelector("[data-prev]")?.addEventListener("click", () => gallery.scrollBy({ left: -step(), behavior: "smooth" }));
   nav.querySelector("[data-next]")?.addEventListener("click", () => gallery.scrollBy({ left: step(), behavior: "smooth" }));
 });
+
+// Первый экран: последний случай хронологии «записывается» — тикает время, прыгает уровень.
+// Цифры декоративные; при «уменьшить движение» остаются статичными.
+(() => {
+  const time = document.querySelector("[data-live-time]");
+  const db = document.querySelector("[data-live-db]");
+  const bars = [...document.querySelectorAll("[data-live-bars] i")];
+  if (!time || !db || !bars.length) return;
+  const levels = bars.map((_, i) => 30 + ((i * 37) % 60));
+  const draw = () => bars.forEach((b, i) => { b.style.height = `${levels[i]}%`; });
+  draw();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let seconds = 12 * 60 + 47;
+  setInterval(() => {
+    seconds += 1;
+    const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const s = String(seconds % 60).padStart(2, "0");
+    time.textContent = `${m}:${s}`;
+  }, 1000);
+  setInterval(() => {
+    const value = 56 + Math.round(Math.random() * 12);
+    db.textContent = value;
+    levels.shift();
+    levels.push(Math.max(15, Math.min(100, (value - 45) * 4 + Math.random() * 15)));
+    draw();
+  }, 350);
+})();

@@ -27,8 +27,8 @@
   <div class="wrap top__in">
     <a class="brand" href="/protokol/"><img src="/protokol/img/icon.png" alt="" width="32" height="32">Протокол</a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#how">Как работает</a>
-      <a href="#features">Возможности</a>
+      <a href="#doc">Документы</a>
+      <a href="#how">Как пользоваться</a>
       <a href="#privacy">Данные</a>
       <a href="#price">Цена</a>
       <a href="/protokol/support/">Поддержка</a>
@@ -44,324 +44,200 @@
 
 <main id="main">
 
-<!-- Первый экран -->
+<!-- Первый экран: хронология одной ситуации на демо-данных приложения -->
 <section class="hero">
   <div class="wrap hero__grid">
     <div>
-      <span class="badge-line"><img src="/protokol/img/icon.png" alt="" width="24" height="24">Приложение для iPhone · Россия и Казахстан</span>
-      <h1>Сосед шумит? Запишите <span class="mark">каждый случай</span> и&nbsp;подайте жалобу</h1>
-      <p class="lead">«Протокол» помогает записывать шум и другие нарушения по горячим следам, собирает хронологию с замерами и файлами и готовит обращение в полицию, управляющую компанию или прокуратуру.</p>
+      <p class="hero__kicker">Приложение для iPhone · Россия и Казахстан</p>
+      <h1>Дневник нарушений соседей, из которого получается заявление</h1>
+      <p class="lead">Шум, ремонт, курение, залив, угрозы. Записывайте каждый случай, пока он идёт, а «Протокол» сложит их в хронологию с замерами и файлами и соберёт из неё обращение в полицию, управляющую компанию или прокуратуру.</p>
       <div class="hero__cta">
         <div class="store">
           <a class="store__badge" href="#" data-appstore aria-disabled="true"><img src="/protokol/img/app-store-badge-ru.svg" alt="Загрузите в App Store" width="162" height="54"></a>
           <span class="store__soon" data-appstore-soon>Скоро в App Store</span>
         </div>
-        <a class="btn btn--ghost" href="#how">Как это работает</a>
+        <a class="hero__more" href="#doc">Посмотреть, что получается ↓</a>
       </div>
-      <ul class="hero__facts">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Без аккаунтов и регистрации</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Без подписки</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Русский и қазақша</li>
+    </div>
+
+    <div class="card tl" aria-label="Пример хронологии: шум сверху, кв. 45">
+      <div class="tl__head"><b>Шум сверху</b><span>Кв. 45, этажом выше</span></div>
+      <ol class="tl__list">
+        <li class="tl__item">
+          <div class="tl__meta"><span>2 дек, 23:40</span><span>1 ч 15 мин</span><span>до 64 дБ</span><span class="q"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>часы тишины</span></div>
+          <p class="tl__text">Громкая музыка, басы слышны в спальне <i>· аудио</i></p>
+        </li>
+        <li class="tl__item">
+          <div class="tl__meta"><span>5 дек, 14:00</span><span>3 ч</span><span>до 78 дБ</span></div>
+          <p class="tl__text">Ремонт, перфоратор <i>· видео</i></p>
+        </li>
+        <li class="tl__item">
+          <div class="tl__meta"><span>7 дек, 00:30</span><span>50 мин</span><span>до 61 дБ</span><span class="q"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>часы тишины</span></div>
+          <p class="tl__text">Топот и крики, звонил в дверь — не открыли</p>
+        </li>
+        <li class="tl__item">
+          <div class="tl__meta"><span>9 дек, 19:15</span><span>10 мин</span></div>
+          <p class="tl__text">Угрозы в лифте <i>· свидетель: сосед из кв. 39</i></p>
+        </li>
+        <li class="tl__item tl__item--live">
+          <div class="tl__meta"><span>Сейчас</span><span>идёт запись <span data-live-time>12:47</span></span></div>
+          <div class="tl__level" aria-hidden="true">
+            <span class="tl__bars" data-live-bars><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="tl__db"><span data-live-db>62</span> дБ</span>
+          </div>
+        </li>
+      </ol>
+      <div class="tl__foot">
+        <span>5 случаев · 2 в часы тишины</span>
+        <a class="tl__btn" href="#doc">Сформировать заявление</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Что получается -->
+<section class="sec" id="doc">
+  <div class="wrap two">
+    <div>
+      <h2 class="h2">Из записей — документ, который можно подать</h2>
+      <p class="lead">Вы выбираете, куда жаловаться, и какие случаи войдут в текст. Приложение соберёт обращение по шаблону, его можно поправить перед отправкой. Свидетели и соседи могут подписать его вместе с вами.</p>
+      <ul class="rules rules--2">
+        <li><b>Россия</b><span>Полиция, управляющая компания, прокуратура</span></li>
+        <li><b>Казахстан</b><span>Полиция, eOtinish, КСК и ОСИ</span></li>
+        <li><b>К обращению</b><span>PDF «Хронология и доказательства» и архив оригиналов файлов с описью</span></li>
+        <li><b>У каждого файла</b><span>Время съёмки и отпечаток SHA-256: видно, что файл не меняли. По желанию — метка времени RFC 3161</span></li>
       </ul>
     </div>
-    <div class="hero__visual" aria-hidden="true">
-      <div class="phone phone--back phone--l"><img src="/protokol/img/03-meter.webp" alt="" width="640" height="1391" loading="eager"></div>
-      <div class="phone phone--back phone--r"><img src="/protokol/img/05-complaint.webp" alt="" width="640" height="1391" loading="eager"></div>
-      <div class="phone"><img src="/protokol/img/02-case.webp" alt="" width="640" height="1391" fetchpriority="high"></div>
-      <div class="float float--a"><span class="dot"></span><span>Записано<small>23:40 · 68 дБ · 35 мин</small></span></div>
-      <div class="float float--b"><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>В часы тишины<small>отмечается само</small></span></div>
+    <div>
+      <div class="paper" aria-label="Фрагмент заявления участковому">
+        <p>Начальнику [отдела полиции / ОМВД России по ___ району]<br>Участковому уполномоченному полиции</p>
+        <p>Заявитель: Иванов Сергей Петрович<br>Адрес: Москва, ул. Лесная, д. 10, кв. 41</p>
+        <p class="c">ЗАЯВЛЕНИЕ</p>
+        <p>В период с 02.12.2026 по 09.12.2026 сосед из кв. 45, этажом выше систематически нарушает мои права: шум, ремонт в неположенное время, угрозы / оскорбления.</p>
+        <p>Зафиксированные случаи:</p>
+        <ol>
+          <li>02.12.2026 23:40, 1 ч 15 мин — шум (в часы тишины), до 64 дБ по замеру телефоном. Громкая музыка, басы слышны в спальне.</li>
+          <li>05.12.2026 14:00, 3 ч — ремонт в неположенное время, до 78 дБ по замеру телефоном.</li>
+          <li>07.12.2026 00:30, 50 мин — шум (в часы тишины), до 61 дБ по замеру телефоном. Топот и крики, звонил в дверь — не открыли.</li>
+        </ol>
+      </div>
+      <p class="paper-note">Фрагмент заявления участковому на демо-данных. Имя и адрес — вымышленные.</p>
     </div>
   </div>
 </section>
 
-<!-- Для кого -->
-<section class="sec sec--alt" id="who">
-  <div class="wrap">
-    <div class="sec__head">
-      <span class="eyebrow">Для кого</span>
-      <h2 class="h2">Когда без доказательств не помогут</h2>
-      <p class="lead">Участковый, управляющая компания и прокуратура просят конкретики: даты, время, сколько длилось, кто ещё слышал. «Протокол» помогает собрать это без блокнота и путаницы в галерее.</p>
-    </div>
-    <div class="chips">
-      <div class="card chip">
-        <span class="chip__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2"/></svg></span>
-        <div><h3>Шум по ночам</h3><p>Музыка, топот, крики, собака за стеной.</p></div>
-      </div>
-      <div class="card chip">
-        <span class="chip__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 12-8.5 8.5a2.1 2.1 0 0 1-3-3L11 9"/><path d="M15 13 9 7l4-4 6 6-4 4z"/><path d="m17 5 2-2 2 2-2 2"/></svg></span>
-        <div><h3>Ремонт не по часам</h3><p>Перфоратор в выходные и поздно вечером.</p></div>
-      </div>
-      <div class="card chip">
-        <span class="chip__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="13" width="15" height="4" rx="1"/><path d="M20 13v4M18 3c0 2 2 2 2 4s-2 2-2 4"/></svg></span>
-        <div><h3>Курение</h3><p>Дым с балкона и в подъезде.</p></div>
-      </div>
-      <div class="card chip">
-        <span class="chip__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 9.3 6 14a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3z"/></svg></span>
-        <div><h3>Залив</h3><p>Протечка сверху, мокрый потолок и стены.</p></div>
-      </div>
-      <div class="card chip">
-        <span class="chip__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg></span>
-        <div><h3>Угрозы</h3><p>Записи и описание для заявления в полицию.</p></div>
-      </div>
-      <div class="card chip">
-        <span class="chip__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg></span>
-        <div><h3>Съёмная квартира</h3><p>Осмотр при въезде и выезде, чтобы вернуть залог.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Как работает -->
+<!-- Как пользоваться -->
 <section class="sec" id="how">
   <div class="wrap">
-    <div class="sec__head sec__head--center">
-      <span class="eyebrow">Как это работает</span>
-      <h2 class="h2">Три шага от «опять шумят» до обращения</h2>
-    </div>
-    <div class="steps">
-      <article class="card step">
-        <span class="step__n" aria-hidden="true"></span>
-        <h3>Запишите случай</h3>
-        <p>За пару касаний: когда началось, сколько длилось, что было. Шумомер пишет уровень в децибелах и звук прямо в случай.</p>
-        <div class="step__shot"><img src="/protokol/img/03-meter.webp" alt="Экран шумомера с кнопкой «Записать шум»" width="640" height="1391" loading="lazy"></div>
-      </article>
-      <article class="card step">
-        <span class="step__n" aria-hidden="true"></span>
-        <h3>Соберите хронологию</h3>
-        <p>Случаи, фото, видео и аудио складываются в ситуацию. Ночные часы тишины для вашей страны отмечаются сами.</p>
-        <div class="step__shot"><img src="/protokol/img/02-case.webp" alt="Ситуация «Шум сверху»: пять случаев, два в часы тишины" width="640" height="1391" loading="lazy"></div>
-      </article>
-      <article class="card step">
-        <span class="step__n" aria-hidden="true"></span>
-        <h3>Подайте обращение</h3>
-        <p>Приложение соберёт текст из ваших случаев по шаблону и подскажет, куда и как подать, что приложить и когда ждать ответа.</p>
-        <div class="step__shot"><img src="/protokol/img/05-complaint.webp" alt="Текст заявления участковому, собранный из случаев" width="640" height="1391" loading="lazy"></div>
-      </article>
-    </div>
-  </div>
-</section>
+    <h2 class="h2">Как пользоваться</h2>
+    <ol class="how">
+      <li><b>Фиксируйте случаи</b><span>Каждый раз, когда сосед шумит или нарушает порядок: когда началось, когда закончилось, что было. Лучше сразу, по горячим следам.</span></li>
+      <li><b>Прикладывайте фото, видео, звук</b><span>Шумомер пишет уровень и звук прямо в случай. Подойдут и запись с видеодомофона, и скриншоты переписки.</span></li>
+      <li><b>Сформируйте обращение</b><span>На экране «Документы» выберите, куда жаловаться. Приложение соберёт текст из ваших случаев.</span></li>
+      <li><b>Подайте и ждите ответа</b><span>Пошаговая инструкция подскажет, куда и как подать. Приложение посчитает срок ответа и напомнит о нём.</span></li>
+    </ol>
 
-<!-- Возможности -->
-<section class="sec sec--alt" id="features">
-  <div class="wrap">
-    <div class="sec__head">
-      <span class="eyebrow">Возможности</span>
-      <h2 class="h2">Всё, что нужно для жалобы, в одном месте</h2>
-    </div>
-    <div class="feat-grid">
-      <article class="card feat">
-        <span class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2"/></svg></span>
-        <h3>Шумомер</h3>
-        <p>Уровень в децибелах, длительность и запись звука сохраняются как случай. Виджет на экране блокировки и быстрое действие на иконке — чтобы записать шум, не открывая список.</p>
-      </article>
-      <article class="card feat">
-        <span class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
-        <h3>Фото, видео и аудио</h3>
-        <p>С камеры, из «Фото» и из других приложений через «Поделиться» — например, запись с видеодомофона.</p>
-      </article>
-      <article class="card feat">
-        <span class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span>
-        <h3>Файлы с отпечатком</h3>
-        <p>У каждого файла сохраняются время съёмки и контрольная сумма SHA-256, каждая правка попадает в журнал изменений. По желанию — метки времени RFC 3161.</p>
-      </article>
-      <article class="card feat">
-        <span class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
-        <h3>Отчёт и архив</h3>
-        <p>PDF «Хронология и доказательства» и архив оригиналов файлов с описью: получатель может проверить, что файлы те же.</p>
-      </article>
-      <article class="card feat">
-        <span class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-        <h3>Обращения по шаблонам</h3>
-        <p>Вы выбираете, какие случаи войдут в текст, и правите его. Добавьте свидетелей и соседей, которые подпишут обращение вместе с вами.</p>
-      </article>
-      <article class="card feat">
-        <span class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <h3>Подача и срок ответа</h3>
-        <p>Пошаговая инструкция: куда, как и что приложить. Отметка о подаче, срок ответа по рабочим дням с учётом праздников и напоминание, когда он подходит.</p>
-      </article>
-    </div>
-
-    <div class="countries">
-      <div class="card country">
-        <h3>Россия</h3>
-        <p>Обращения в полицию, управляющую компанию и прокуратуру.</p>
-      </div>
-      <div class="card country">
-        <h3>Казахстан</h3>
-        <p>Обращения в полицию, через eOtinish и в КСК/ОСИ.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Подача -->
-<section class="sec">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">Подача</span>
-      <h2 class="h2">Не нужно гадать, куда нести заявление</h2>
-      <p class="lead">Для каждого обращения — пошаговая инструкция. Если подавать онлайн, приложение откроет сервис подачи и скопирует текст в буфер.</p>
-      <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Куда и как</b><span>Лично, заказным письмом или онлайн — и что приложить.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Срок ответа</b><span>Считается по рабочим дням с учётом праздников, приложение напомнит.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Словарь</b><span>Что такое КУСП, талон-уведомление или ОСИ — объяснено простыми словами.</span></div></li>
-      </ul>
-    </div>
-    <div class="split__media">
-      <div class="phone"><img src="/protokol/img/06-filing.webp" alt="Пошаговая инструкция подачи обращения" width="640" height="1391" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- Аренда -->
-<section class="sec sec--alt" id="rental">
-  <div class="wrap split split--rev">
-    <div>
-      <span class="eyebrow">Аренда</span>
-      <h2 class="h2">Снимаете квартиру? Сохраните залог</h2>
-      <p class="lead">Зафиксируйте состояние квартиры при въезде, ведите неисправности и сравните всё при выезде.</p>
-      <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Осмотр при въезде</b><span>По помещениям, с фото и оценкой состояния.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Неисправности</b><span>По ходу проживания — и готовое сообщение наймодателю.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Акт при выезде</b><span>Сравнение «при въезде — сейчас», чтобы вернуть залог.</span></div></li>
-      </ul>
-    </div>
-    <div class="split__media">
-      <div class="phone"><img src="/protokol/img/07-rental.webp" alt="Раздел «Аренда»: въезд, неисправность, залог" width="640" height="1391" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- Скриншоты -->
-<section class="sec" id="screens">
-  <div class="wrap">
-    <div class="sec__head">
-      <span class="eyebrow">Скриншоты</span>
-      <h2 class="h2">Как выглядит приложение</h2>
-    </div>
     <div class="gallery" id="gallery" data-gallery tabindex="0" aria-label="Скриншоты приложения, листаются по горизонтали">
       <figure><div class="phone"><img src="/protokol/img/01-cases.webp" alt="Список ситуаций" width="640" height="1391" loading="lazy"></div><figcaption><b>Ситуации</b>Все истории с соседями в одном списке</figcaption></figure>
-      <figure><div class="phone"><img src="/protokol/img/02-case.webp" alt="Ситуация со случаями и часами тишины" width="640" height="1391" loading="lazy"></div><figcaption><b>Ситуация</b>Случаи, часы тишины и «Что дальше»</figcaption></figure>
+      <figure><div class="phone"><img src="/protokol/img/02-case.webp" alt="Ситуация со случаями и часами тишины" width="640" height="1391" loading="lazy"></div><figcaption><b>Ситуация</b>Случаи, часы тишины и что делать дальше</figcaption></figure>
       <figure><div class="phone"><img src="/protokol/img/03-meter.webp" alt="Шумомер" width="640" height="1391" loading="lazy"></div><figcaption><b>Шумомер</b>Уровень и звук сохраняются как случай</figcaption></figure>
       <figure><div class="phone"><img src="/protokol/img/04-documents.webp" alt="Обращения и приложения к ним" width="640" height="1391" loading="lazy"></div><figcaption><b>Документы</b>Обращения и приложения к ним</figcaption></figure>
       <figure><div class="phone"><img src="/protokol/img/05-complaint.webp" alt="Текст заявления участковому" width="640" height="1391" loading="lazy"></div><figcaption><b>Обращение</b>Текст собирается из ваших случаев</figcaption></figure>
-      <figure><div class="phone"><img src="/protokol/img/06-filing.webp" alt="Пошаговая инструкция подачи" width="640" height="1391" loading="lazy"></div><figcaption><b>Подача</b>Пошагово: куда, как и что приложить</figcaption></figure>
+      <figure><div class="phone"><img src="/protokol/img/06-filing.webp" alt="Пошаговая инструкция подачи" width="640" height="1391" loading="lazy"></div><figcaption><b>Подача</b>Куда, как и что приложить</figcaption></figure>
       <figure><div class="phone"><img src="/protokol/img/07-rental.webp" alt="Аренда: въезд, неисправность, залог" width="640" height="1391" loading="lazy"></div><figcaption><b>Аренда</b>Въезд, неисправности и залог</figcaption></figure>
     </div>
     <div class="gallery-nav" data-gallery-nav="gallery">
       <button type="button" data-prev aria-label="Предыдущие скриншоты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
       <button type="button" data-next aria-label="Следующие скриншоты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
+
+    <ul class="rules rules--2">
+      <li><b>Часы тишины</b><span>Ночные часы для вашей страны отмечаются в случаях сами</span></li>
+      <li><b>Быстрая запись</b><span>Виджет на экране блокировки и быстрое действие на иконке: записать шум, не открывая список</span></li>
+      <li><b>Срок ответа</b><span>Считается по рабочим дням с учётом праздников. «Проверить статус» — для онлайн-подач</span></li>
+      <li><b>Справка и словарь</b><span>Что такое КУСП, талон-уведомление или ОСИ — простыми словами</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- Данные только у вас -->
-<section class="sec privacy-band" id="privacy">
-  <div class="wrap">
-    <span class="eyebrow">Данные только у вас</span>
-    <h2 class="h2">Разработчик не получает ваших данных</h2>
-    <p class="lead">Ссоры с соседями — личное дело. Поэтому у «Протокола» нет ни аккаунтов, ни серверов: всё хранится на вашем iPhone.</p>
-    <div class="pv-grid">
-      <div class="pv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M3 3l18 18"/></svg>
-        <h3>Без аккаунтов</h3>
-        <p>Не нужно регистрироваться и вводить почту.</p>
-      </div>
-      <div class="pv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 0 1 0 9zM3 3l18 18"/></svg>
-        <h3>Без серверов</h3>
-        <p>Без рекламы, аналитики и отслеживания.</p>
-      </div>
-      <div class="pv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <h3>Защита iOS</h3>
-        <p>Файлы зашифрованы средствами iOS, вход по Face ID или коду.</p>
-      </div>
-      <div class="pv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-        <h3>Резервная копия</h3>
-        <p>Одним файлом: сохраните куда удобно и восстановите на новом телефоне.</p>
-      </div>
+<!-- Аренда -->
+<section class="sec" id="rental">
+  <div class="wrap two">
+    <div>
+      <h2 class="h2">Снимаете квартиру — сохраните залог</h2>
+      <p class="lead">При въезде пройдите квартиру по помещениям с фото и оценкой состояния. Неисправности записывайте по ходу, приложение подготовит сообщение наймодателю. При выезде — акт осмотра со сравнением «при въезде — сейчас».</p>
     </div>
-    <p class="pv-note">С устройства уходит только то, что вы отправляете сами. Подробно — в <a href="/protokol/privacy/">политике конфиденциальности</a>.</p>
+    <div class="media-c">
+      <div class="phone"><img src="/protokol/img/07-rental.webp" alt="Раздел «Аренда»: въезд, неисправность, залог" width="640" height="1391" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Данные -->
+<section class="sec" id="privacy">
+  <div class="wrap two">
+    <div>
+      <h2 class="h2">Записи хранятся только на вашем iPhone</h2>
+      <p class="lead">У «Протокола» нет аккаунтов и серверов. Разработчик не получает ни ваших случаев, ни файлов, ни данных для обращений. С телефона уходит только то, что вы отправляете сами.</p>
+      <p class="lead">Подробно — в <a href="/protokol/privacy/">политике конфиденциальности</a>.</p>
+    </div>
+    <ul class="rules">
+      <li><b>Без регистрации</b><span>Не нужно вводить почту или телефон</span></li>
+      <li><b>Без рекламы и аналитики</b><span>И без сторонних библиотек, которые что-то отправляют</span></li>
+      <li><b>Защита iOS</b><span>Файлы зашифрованы системой, вход по Face ID или коду</span></li>
+      <li><b>Резервная копия одним файлом</b><span>Сохраните куда удобно и восстановите на новом телефоне</span></li>
+    </ul>
   </div>
 </section>
 
 <!-- Цена -->
 <section class="sec" id="price">
   <div class="wrap">
-    <div class="sec__head sec__head--center">
-      <span class="eyebrow">Цена</span>
-      <h2 class="h2">Записывать — бесплатно всегда</h2>
-      <p class="lead">Платить нужно только за документы начиная со второго. Один раз и навсегда, без подписки.</p>
-    </div>
-    <div class="plans">
-      <article class="card plan">
-        <span class="plan__tag">Бесплатно</span>
-        <h3>Всегда бесплатно</h3>
-        <p class="plan__price"><b>0 ₽</b></p>
-        <ul class="ticks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Записи и шумомер</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Фото, видео, аудио и метки времени</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Отчёт «Хронология и доказательства» в PDF</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Архив оригиналов файлов</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Справка и резервная копия</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>В аренде: осмотры, неисправности, акт при въезде и сообщение наймодателю</li>
+    <h2 class="h2">Записывать — бесплатно. Платить — один раз и без подписки</h2>
+    <div class="price">
+      <div class="price__col">
+        <h3>Бесплатно всегда</h3>
+        <ul>
+          <li>Записи и шумомер</li>
+          <li>Фото, видео, аудио и метки времени</li>
+          <li>Отчёт «Хронология и доказательства» в PDF</li>
+          <li>Архив оригиналов файлов</li>
+          <li>Справка и резервная копия</li>
+          <li>В аренде: осмотры, неисправности, акт при въезде и сообщение наймодателю</li>
         </ul>
-      </article>
-      <article class="card plan plan--paid">
-        <span class="plan__tag">Разовая покупка</span>
+      </div>
+      <div class="price__col">
         <h3>Полный доступ</h3>
-        <p class="plan__price">около <b>590 ₽</b>один раз</p>
-        <ul class="ticks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Все обращения и акты без ограничений</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Акт выезда для возврата залога</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Уведомления о неисправности в PDF</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Без подписки — навсегда</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>С «Семейным доступом»</li>
+        <p class="price__sum">около <b>590 ₽</b> один раз</p>
+        <ul>
+          <li>Все обращения и акты, сколько нужно</li>
+          <li>Акт выезда и уведомления о неисправности в PDF</li>
+          <li>Навсегда, без подписки</li>
+          <li>С «Семейным доступом»</li>
         </ul>
-        <p class="plan__foot">Цена для российского App Store. В других странах — эквивалент в местной валюте, точную сумму покажет App Store перед оплатой.</p>
-      </article>
+        <p class="price__note">Цена для российского App Store. В других странах — эквивалент в местной валюте, точную сумму App Store покажет перед оплатой.</p>
+      </div>
     </div>
-    <div class="card first-free">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-      <p><b>Первый документ — бесплатно, целиком.</b> Это первое обращение, или акт выезда, или уведомление о неисправности в PDF. Текст обращения виден до оплаты: вы знаете, за что платите.</p>
-    </div>
+    <p class="lead price-first">Первый документ — бесплатно и целиком: первое обращение, или акт выезда, или уведомление о неисправности. Текст обращения виден до оплаты.</p>
   </div>
 </section>
 
-<!-- Важно -->
-<section class="sec sec--alt" id="important">
+<!-- Ограничения -->
+<section class="sec" id="limits">
   <div class="wrap">
-    <div class="sec__head">
-      <span class="eyebrow">Честно о границах</span>
-      <h2 class="h2">Что приложение не делает</h2>
-    </div>
-    <div class="notes">
-      <div class="card note">
-        <h3>Телефон — не сертифицированный прибор</h3>
-        <p>Цифры шумомера — ориентир для хронологии. Официальный замер делает аккредитованная лаборатория.</p>
-      </div>
-      <div class="card note">
-        <h3>Не юридическая консультация</h3>
-        <p>Шаблоны составлены по открытым источникам. Перед подачей проверьте, подходят ли текст и адресат к вашей ситуации.</p>
-      </div>
-      <div class="card note">
-        <h3>Не подаёт обращения само</h3>
-        <p>Подаёте вы. Приложение не связано с госорганами и сервисами, на которые ссылается.</p>
-      </div>
+    <h2 class="h2">Чего приложение не делает</h2>
+    <div class="limits">
+      <p><b>Не заменяет лабораторию</b>Телефон — не сертифицированный прибор. Цифры шумомера — ориентир для хронологии, официальный замер делает аккредитованная лаборатория.</p>
+      <p><b>Не даёт юридических консультаций</b>Шаблоны составлены по открытым источникам. Перед подачей проверьте, подходят ли текст и адресат к вашей ситуации.</p>
+      <p><b>Не подаёт обращения за вас</b>Подаёте вы. Приложение не связано с госорганами и сервисами, на которые ссылается.</p>
     </div>
   </div>
 </section>
 
 <section class="sec">
-  <div class="wrap">
-    <div class="card final">
-      <img src="/protokol/img/icon.png" alt="" width="84" height="84">
-      <h2 class="h2">Начните записывать сегодня</h2>
-      <p>Чем раньше появится первый случай, тем убедительнее будет хронология.</p>
-      <a class="btn btn--light" href="#" data-appstore data-appstore-text="Открыть в App Store" aria-disabled="true">Скоро в App Store</a>
-    </div>
+  <div class="wrap cta-end">
+    <p>Чем раньше появится первый случай, тем убедительнее будет хронология.</p>
+    <a class="btn btn--ghost" href="#" data-appstore data-appstore-text="Открыть в App Store" aria-disabled="true">Скоро в App Store</a>
   </div>
 </section>
 
