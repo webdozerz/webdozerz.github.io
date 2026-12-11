@@ -2,19 +2,17 @@
 
 // Ссылка на приложение в App Store. Пока приложение не опубликовано — пустая строка:
 // кнопки показывают «Скоро в App Store» и никуда не ведут. После публикации вставьте
-// ссылку вида https://apps.apple.com/app/id0000000000 — все кнопки на страницах оживут.
+// ссылку вида https://apps.apple.com/app/id0000000000 — значок и кнопки на страницах оживут.
 const APP_STORE_URL = "";
 
-document.querySelectorAll("[data-appstore]").forEach((el) => {
-  if (!APP_STORE_URL) return;
-  el.href = APP_STORE_URL;
-  el.removeAttribute("aria-disabled");
-  const top = el.querySelector("small");
-  const main = el.querySelector("b");
-  if (top) top.textContent = "Загрузите в";
-  if (main) main.textContent = "App Store";
-  el.setAttribute("aria-label", "Загрузить «Протокол» в App Store");
-});
+if (APP_STORE_URL) {
+  document.querySelectorAll("[data-appstore]").forEach((el) => {
+    el.href = APP_STORE_URL;
+    el.removeAttribute("aria-disabled");
+    if (el.dataset.appstoreText) el.textContent = el.dataset.appstoreText;
+  });
+  document.querySelectorAll("[data-appstore-soon]").forEach((el) => el.remove());
+}
 
 document.querySelectorAll('[data-appstore][aria-disabled="true"]').forEach((el) => {
   el.addEventListener("click", (e) => e.preventDefault());

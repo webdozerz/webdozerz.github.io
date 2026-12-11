@@ -140,24 +140,18 @@ p { margin: 0; }
 .btn--ghost:hover { color: var(--ink); border-color: var(--muted); }
 .btn--sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
 
-/* Кнопка App Store. Пока ссылки нет — подпись «Скоро в App Store», без перехода.
-   Ссылку вписывают в protokol.js (APP_STORE_URL). */
-.appstore {
-  display: inline-flex; align-items: center; gap: 12px;
-  min-height: 56px; padding: 8px 22px 8px 18px; border-radius: 14px;
-  background: #000; color: #fff; text-decoration: none;
-  border: 1px solid #000;
-  transition: transform .15s ease;
-}
-:root[data-theme="dark"] .appstore { border-color: #3a3f4c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .appstore { border-color: #3a3f4c; } }
-.appstore:hover { color: #fff; }
-.appstore svg { width: 26px; height: 26px; flex: none; }
-.appstore__t { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
-.appstore__t small { font-size: 11px; opacity: .8; letter-spacing: .02em; }
-.appstore__t b { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
-.appstore[aria-disabled="true"] { cursor: default; }
-.appstore:not([aria-disabled="true"]):active { transform: scale(.98); }
+/* Официальный значок Apple «Загрузите в App Store» (img/app-store-badge-ru.svg, без изменений).
+   Пока ссылки нет, значок никуда не ведёт, а под ним подпись «Скоро в App Store».
+   Ссылку вписывают в protokol.js (APP_STORE_URL). Правила Apple: один значок на макет,
+   высота не меньше 40 px, свободное поле вокруг — четверть высоты. */
+.store { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+.store__badge { display: block; border-radius: 9px; line-height: 0; }
+.store__badge img { height: 54px; width: auto; }
+.store__badge[aria-disabled="true"] { cursor: default; }
+.store__soon { font-size: 13px; color: var(--muted); }
+.btn--light { background: #fff; color: #1c3b93; }
+.btn--light:hover { color: #1c3b93; }
+.btn--light[aria-disabled="true"] { cursor: default; }
 
 /* ── Общие секции ────────────────────────────────────── */
 .sec { padding: 72px 0; }
@@ -198,7 +192,7 @@ p { margin: 0; }
 .hero h1 { font-size: clamp(38px, 6.4vw, 68px); letter-spacing: -.035em; }
 .hero h1 .mark { color: var(--accent); }
 .hero .lead { margin-top: 22px; }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; align-items: center; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 32px; align-items: flex-start; }
 .hero__facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
 .hero__facts li { display: inline-flex; align-items: center; gap: 8px; }
 .hero__facts svg { width: 18px; height: 18px; color: var(--ok); flex: none; }
@@ -341,7 +335,7 @@ p { margin: 0; }
 .final img { width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 22px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
 .final .h2 { margin: 0 auto; color: #fff; }
 .final p { color: rgba(255,255,255,.82); margin: 14px auto 0; max-width: 46ch; }
-.final .appstore { margin-top: 28px; border-color: rgba(255,255,255,.2); }
+.final .btn { margin-top: 28px; }
 
 /* ── Подвал ──────────────────────────────────────────── */
 .foot { padding: 40px 0 48px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
