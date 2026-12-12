@@ -29,6 +29,14 @@ const featured = [
 
 const allProjects = [
   {
+    to: '/redesign/magazinribi/',
+    image: '/redesign/magazinribi/og.jpg',
+    title: 'Рыбная Лавка',
+    text: 'Интернет-магазин рыбы, икры и морепродуктов в Москве: «Карта доставки» на первом экране — город на карте показывает тариф их зоны, а шкала корзины — минимум 2 000 ₽ и порог бесплатной доставки; 193 товара в 9 разделах с видами рыбы, цена за кг у коробок, дробный вес в кг, заявка без регистрации с оплатой при получении, 137 производителей, 900 отзывов.',
+    source: 'https://magazinribi.ru/',
+    tags: ['Nuxt 3', 'Vue', 'ASP.NET'],
+  },
+  {
     to: '/redesign/shokoladki/',
     image: '/redesign/shokoladki/og.jpg',
     title: 'Верность качеству · APRIORI',
