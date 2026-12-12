@@ -89,7 +89,11 @@ utils/<slug>.ts                           типы, массив товаров,
 composables/use<Slug>Cart.ts              useState + localStorage, persist() в оболочке
 ```
 
-Образцы — `sanych` (оболочка, компоненты `SnBuy`/`SnQty`, корзина с разделкой и весом) и `foodgood`: `pages/redesign/foodgood.vue`, `utils/foodgood.ts`
+Образец — `magazinribi` (12.12.2026): оболочка `pages/redesign/magazinribi.vue` с токенами облика в корне `.rl` (`--rl-*`,
+`--rl-r` 20, `--rl-panel` 36, `:where(h1,h2,h3)` 500, `:where(b, strong)` 600, кнопки 999px), данные `utils/magazinribi.data.ts` +
+помощники `utils/magazinribi.ts`, состояние `composables/useMagazinribi.ts`, компоненты `components/redesign/magazinribi/`
+(`RlCard` — фото на подложке `multiply`, `RlQty` — дробный кг, `RlPhone` — маска +7, `RlShelf`, `RlHook`), фото выборки в
+`public/redesign/magazinribi/img/p/`. Более ранние образцы — `sanych` (оболочка, `SnBuy`/`SnQty`, корзина с разделкой и весом) и `foodgood`: `pages/redesign/foodgood.vue`, `utils/foodgood.ts`
 (`fgProducts`, `fgPath()`, `fgImages`), `composables/useFoodgoodCart.ts`.
 
 - Все классы с префиксом проекта (`fg-…`), глобальные стили оболочки в `<style lang="scss">`
