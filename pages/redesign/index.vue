@@ -38,6 +38,14 @@ const allProjects = [
     tags: ['Nuxt 3', 'Vue', 'статичный HTML'],
   },
   {
+    to: '/redesign/mbgreen/',
+    image: '/redesign/mbgreen/og.jpg',
+    title: 'Green Mebel',
+    text: 'Двухъярусные кровати из массива сосны для хостелов и дома в Москве: на первом экране «Хостел на N мест» — число мест, ярусы, модель по фото и размер дают схему кроватей, сумму и цену за спальное место; 193 товара в 7 разделах, фильтры по размеру и ярусам, сравнение, расчёт доставки и подъёма, 135 фото работ.',
+    source: 'https://mbgreen.ru/',
+    tags: ['Nuxt 3', 'Vue', 'OpenCart'],
+  },
+  {
     to: '/redesign/magazinribi/',
     image: '/redesign/magazinribi/og.jpg',
     title: 'Рыбная Лавка',
