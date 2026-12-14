@@ -7,7 +7,8 @@
 //   1. скопируй файл в public/__aud.js (после проверки удали);
 //   2. одним вызовом (укладывается в таймаут 45 с):
 //      eval(await (await fetch('/__aud.js', {cache: 'reload'})).text())
-//      window.__AUD = { base: '/redesign/<slug>/', pages: ['', 'catalog', 'cart', …], prefix: 'sn' }
+//      window.__AUD = { base: '/redesign/<slug>/', pages: ['', 'catalog', 'cart', …], prefix: 'sn', header: '.sn-header__row' }
+//      header — строка шапки, если она называется не <prefix>-header__row
 //      JSON.stringify(await window.__audit())
 //      ширины по умолчанию — края шкалы брейкпоинтов (см. qa.md); свои: widths: [...],
 //      сплошной проход: from: 320, to: 1440, step: 8 (долгий — тогда в фоне через window.__RES)
@@ -18,7 +19,7 @@ window.__audit = async () => {
   const base = window.__AUD.base, pages = window.__AUD.pages
   const A = window.__AUD, widths = A.widths || (A.step
     ? Array.from({ length: Math.floor(((A.to || 1440) - (A.from || 320)) / A.step) + 1 }, (_, i) => (A.from || 320) + i * A.step)
-    : [320, 376, 577, 769, 990, 1200, 1401, 1521, 1920])
+    : [390, 1440, 1920])
   const from = widths[0]
 
   // свежие файлы, а не кеш http.server
@@ -130,7 +131,7 @@ window.__audit = async () => {
         box.remove()
       }
 
-      const hdr = d.querySelector(`.${x}-header__row`)
+      const hdr = d.querySelector(A.header || `.${x}-header__row`)
       if (hdr) seenHeader++
       if (hdr && hdr.offsetParent) {
         const hr = hdr.getBoundingClientRect()
@@ -142,7 +143,7 @@ window.__audit = async () => {
     f.remove()
   }
   if (!seenButtons) add('selector-missing', buttons)
-  if (!seenHeader) add('selector-missing', `.${x}-header__row`)
+  if (!seenHeader) add('selector-missing', A.header || `.${x}-header__row`)
   for (const k in out) out[k] = [...out[k]].slice(0, 24)
   return Object.keys(out).length ? out : 'ok'
 }

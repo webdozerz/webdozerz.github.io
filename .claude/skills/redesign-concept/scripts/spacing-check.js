@@ -4,7 +4,7 @@
 //
 // Запуск как у responsive-audit-nuxt.js: файл в public/__gap.js, затем
 //   eval(await (await fetch('/__gap.js', {cache: 'reload'})).text())
-//   window.__gaps('/redesign/<slug>/', ['', 'catalog', …], [390, 1280], '.sn-main').then(r => window.__GAP = r)
+//   window.__gaps('/redesign/<slug>/', ['', 'catalog', …], [390, 1440], '.sn-main').then(r => window.__GAP = r)
 // Ещё ищет блоки уже своей flex-колонки (narrow-block).
 // Возвращает 'ok' или { 'heading-tight <страница>': [...], 'box-touch …', 'narrow-block …' }.
 // main — селектор основного содержимого концепта (по умолчанию <main>). Страница не загрузилась
