@@ -13,8 +13,8 @@ const setAge = (v: number) => {
   pick.value = 0
 }
 const pct = (v: number, of: number) => `${(v / of) * 100}%`
-const ticksX = Array.from({ length: Math.floor(CH_MAT.w / 50) + 1 }, (_, i) => i * 5)
-const ticksY = Array.from({ length: Math.floor(CH_MAT.h / 50) + 1 }, (_, i) => i * 5).slice(1)
+const ticksX = Array.from({ length: Math.floor((CH_MAT.w - 20) / 50) + 1 }, (_, i) => i * 5)
+const ticksY = Array.from({ length: Math.floor((CH_MAT.h - 20) / 50) + 1 }, (_, i) => i * 5).slice(1)
 </script>
 
 <template>
@@ -51,7 +51,10 @@ const ticksY = Array.from({ length: Math.floor(CH_MAT.h / 50) + 1 }, (_, i) => i
       <div class="ch-hook__work">
         <div class="ch-mat">
           <span v-for="t in ticksX" :key="`x${t}`" class="ch-mat__nx" :style="{ left: pct(t * 10, CH_MAT.w) }">{{ t || '' }}</span>
-          <span v-for="t in ticksY" :key="`y${t}`" class="ch-mat__ny" :style="{ top: pct(t * 10, CH_MAT.h) }">{{ t }}</span>
+          <template v-for="t in ticksY" :key="`y${t}`">
+            <!-- в высоту выбранной коробки цифры не ставим: там её размерная линия -->
+            <span v-if="!cur || t * 10 < cur.y - 8 || t * 10 > cur.y + cur.h + 8" class="ch-mat__ny" :style="{ top: pct(t * 10, CH_MAT.h) }">{{ t }}</span>
+          </template>
           <Transition name="ch-mat" mode="out-in">
             <div :key="age" class="ch-mat__layer">
               <button
