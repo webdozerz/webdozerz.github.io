@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { contacts, profile, stats } from '~/data/profile'
+const { t } = useLocale()
+const { contacts, profile, stats } = useProfile()
 
 const { copyEmail } = useHomeUi()
 
@@ -10,7 +11,7 @@ let timer: ReturnType<typeof setInterval> | undefined
 
 function tick() {
   const now = new Date()
-  const parts = new Intl.DateTimeFormat('ru-RU', {
+  const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Tomsk',
     hour: '2-digit',
     minute: '2-digit',
@@ -19,20 +20,20 @@ function tick() {
   }).formatToParts(now)
   const get = (type: string) => parts.find(p => p.type === type)?.value ?? ''
   const hour = Number(get('hour'))
-  const weekend = ['сб', 'вс'].includes(get('weekday').toLowerCase())
+  const weekend = ['sat', 'sun'].includes(get('weekday').toLowerCase())
 
   clock.value = `${get('hour')}:${get('minute')}`
   // Сутки по Томску: ночь 23–7, утро 7–9, рабочий день 9–19, вечер 19–23.
   if (hour >= 23 || hour < 7)
-    status.value = 'скорее всего сплю'
+    status.value = t('скорее всего сплю', 'probably asleep')
   else if (weekend)
-    status.value = 'выходной, отвечаю не сразу'
+    status.value = t('выходной, отвечаю не сразу', 'weekend, replies may be slow')
   else if (hour < 9)
-    status.value = 'утро, скоро сяду за код'
+    status.value = t('утро, скоро сяду за код', 'morning, coding soon')
   else if (hour < 19)
-    status.value = 'скорее всего пишу код'
+    status.value = t('скорее всего пишу код', 'probably writing code')
   else
-    status.value = 'вечер, отвечаю не сразу'
+    status.value = t('вечер, отвечаю не сразу', 'evening, replies may be slow')
 }
 
 const hero = ref<HTMLElement>()
@@ -112,10 +113,10 @@ onBeforeUnmount(() => clearInterval(timer))
           <svg class="h-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21.6 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.6.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.4-1.5ZM9.4 14.4l-.4 4.1-1.5-4.8 11-6.9c.5-.3.9-.1.5.2l-9.6 7.4Z" />
           </svg>
-          Написать в Telegram
+          {{ t('Написать в Telegram', 'Message on Telegram') }}
         </a>
         <button type="button" class="h-btn" @click="copyEmail">
-          Скопировать email
+          {{ t('Скопировать email', 'Copy email') }}
         </button>
         <a :href="contacts.github" target="_blank" rel="noopener" class="h-btn h-btn--ghost">
           GitHub ↗

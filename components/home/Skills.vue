@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { education, skills } from '~/data/profile'
+const { t } = useLocale()
+const { education, skills } = useProfile()
 </script>
 
 <template>
@@ -16,7 +17,7 @@ import { education, skills } from '~/data/profile'
     </dl>
 
     <div class="edu">
-      <span class="edu__label mono">Образование</span>
+      <span class="edu__label mono">{{ t('Образование', 'Education') }}</span>
       <div>
         <p class="edu__place">
           {{ education.place }}

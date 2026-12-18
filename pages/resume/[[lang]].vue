@@ -82,7 +82,7 @@ function emphasize(text: string) {
 <template>
   <div class="home resume-page">
     <div class="resume-page__bar">
-      <NuxtLink to="/" class="resume-page__back">
+      <NuxtLink :to="en ? '/en' : '/'" class="resume-page__back">
         {{ t.back }}
       </NuxtLink>
       <div class="resume-page__actions">

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { contacts } from '~/data/profile'
 
+const { t } = useLocale()
+const { profile } = useProfile()
+
 const { copyEmail, terminalOpen } = useHomeUi()
 
 const links = [
@@ -16,15 +19,15 @@ const links = [
       <div class="contact__main">
       <span class="contact__index mono">04</span>
       <h2 class="contact__title">
-        Есть задача или вакансия?<br>
-        <span class="contact__muted">Напишите, обсудим.</span>
+        {{ t('Есть задача или вакансия?', 'Have a project or a role?') }}<br>
+        <span class="contact__muted">{{ t('Напишите, обсудим.', 'Drop me a line.') }}</span>
       </h2>
 
       <div class="contact__list">
         <button type="button" class="row" @click="copyEmail">
           <span class="row__label mono">Email</span>
           <span class="row__value">{{ contacts.email }}</span>
-          <span class="row__hint mono">копировать</span>
+          <span class="row__hint mono">{{ t('копировать', 'copy') }}</span>
         </button>
         <a
           v-for="link in links"
@@ -46,9 +49,9 @@ const links = [
 
     <footer class="shell">
       <div class="footer mono">
-        <span>© {{ new Date().getFullYear() }} Илья Андрюшов</span>
+        <span>© {{ new Date().getFullYear() }} {{ profile.firstName }} {{ profile.lastName }}</span>
         <button type="button" class="footer__egg" @click="terminalOpen = true">
-          Подсказка: нажмите <kbd>~</kbd>
+          {{ t('Подсказка: нажмите', 'Tip: press') }} <kbd>~</kbd>
         </button>
       </div>
     </footer>

@@ -12,6 +12,7 @@ type Command = {
 const ui = useHomeUi()
 const { paletteOpen, terminalOpen } = ui
 const router = useRouter()
+const { en, t } = useLocale()
 
 const query = ref('')
 const cursor = ref(0)
@@ -19,41 +20,47 @@ const input = ref<HTMLInputElement>()
 
 const open = (href: string) => window.open(href, '_blank', 'noopener')
 
-const commands = computed<Command[]>(() => [
-  { id: 'experience', group: 'Разделы', label: 'Опыт работы', run: () => ui.scrollTo('experience') },
-  { id: 'projects', group: 'Разделы', label: 'Проекты', run: () => ui.scrollTo('projects') },
-  { id: 'skills', group: 'Разделы', label: 'Навыки и образование', run: () => ui.scrollTo('skills') },
-  { id: 'contact', group: 'Разделы', label: 'Контакты', run: () => ui.scrollTo('contact') },
-  { id: 'cases', group: 'Разделы', label: 'Кейсы', hint: 'до и после', run: () => router.push('/cases/') },
-  { id: 'email', group: 'Связаться', label: 'Скопировать email', hint: contacts.email, run: ui.copyEmail },
-  { id: 'tg', group: 'Связаться', label: 'Написать в Telegram', hint: contacts.telegramHandle, run: () => open(contacts.telegram) },
-  { id: 'gh', group: 'Связаться', label: 'Открыть GitHub', run: () => open(contacts.github) },
-  { id: 'resume', group: 'Инструменты', label: 'Резюме', hint: 'есть PDF', run: () => router.push('/resume') },
-  { id: 'effort', group: 'Инструменты', label: 'Калькулятор трудозатрат', run: () => router.push('/effort') },
-  { id: 'ipr', group: 'Инструменты', label: 'План развития фронтендера', run: () => router.push('/ipr') },
-  {
-    id: 'theme',
-    group: 'Настройки',
-    label: ui.theme.value === 'dark' ? 'Светлая тема' : 'Тёмная тема',
-    run: ui.toggleTheme,
-  },
-  { id: 'terminal', group: 'Настройки', label: 'Открыть консоль', hint: '~', run: () => (terminalOpen.value = true) },
-  { id: 'blueprint', group: 'Настройки', label: 'Режим чертежа', hint: '↑↑↓↓←→←→BA', run: ui.toggleBlueprint },
-  {
-    id: 'snow',
-    group: 'Настройки',
-    label: ui.snow.value ? 'Остановить снег' : 'Включить снег',
-    hint: 'зимой идёт сам',
-    run: ui.toggleSnow,
-  },
-  {
-    id: 'pet',
-    group: 'Настройки',
-    label: ui.petVisible.value ? 'Спрятать кота' : 'Позвать кота',
-    hint: 'Пиксель',
-    run: ui.togglePet,
-  },
-])
+const commands = computed<Command[]>(() => {
+  const sections = t('Разделы', 'Sections')
+  const contact = t('Связаться', 'Contact')
+  const tools = t('Инструменты', 'Tools')
+  const settings = t('Настройки', 'Settings')
+  return [
+    { id: 'experience', group: sections, label: t('Опыт работы', 'Experience'), run: () => ui.scrollTo('experience') },
+    { id: 'projects', group: sections, label: t('Проекты', 'Projects'), run: () => ui.scrollTo('projects') },
+    { id: 'skills', group: sections, label: t('Навыки и образование', 'Skills and education'), run: () => ui.scrollTo('skills') },
+    { id: 'contact', group: sections, label: t('Контакты', 'Contacts'), run: () => ui.scrollTo('contact') },
+    { id: 'cases', group: sections, label: t('Кейсы', 'Case studies (in Russian)'), hint: t('до и после', 'before and after'), run: () => router.push('/cases/') },
+    { id: 'email', group: contact, label: t('Скопировать email', 'Copy email'), hint: contacts.email, run: ui.copyEmail },
+    { id: 'tg', group: contact, label: t('Написать в Telegram', 'Message on Telegram'), hint: contacts.telegramHandle, run: () => open(contacts.telegram) },
+    { id: 'gh', group: contact, label: t('Открыть GitHub', 'Open GitHub'), run: () => open(contacts.github) },
+    { id: 'resume', group: tools, label: t('Резюме', 'Resume'), hint: t('есть PDF', 'PDF available'), run: () => router.push(en.value ? '/resume/en' : '/resume') },
+    { id: 'effort', group: tools, label: t('Калькулятор трудозатрат', 'Effort estimator (in Russian)'), run: () => router.push('/effort') },
+    { id: 'ipr', group: tools, label: t('План развития фронтендера', 'Frontend developer growth plan (in Russian)'), run: () => router.push('/ipr') },
+    {
+      id: 'theme',
+      group: settings,
+      label: ui.theme.value === 'dark' ? t('Светлая тема', 'Light theme') : t('Тёмная тема', 'Dark theme'),
+      run: ui.toggleTheme,
+    },
+    { id: 'terminal', group: settings, label: t('Открыть консоль', 'Open console'), hint: '~', run: () => (terminalOpen.value = true) },
+    { id: 'blueprint', group: settings, label: t('Режим чертежа', 'Blueprint mode'), hint: '↑↑↓↓←→←→BA', run: ui.toggleBlueprint },
+    {
+      id: 'snow',
+      group: settings,
+      label: ui.snow.value ? t('Остановить снег', 'Stop snow') : t('Включить снег', 'Turn on snow'),
+      hint: t('зимой идёт сам', 'starts on its own in winter'),
+      run: ui.toggleSnow,
+    },
+    {
+      id: 'pet',
+      group: settings,
+      label: ui.petVisible.value ? t('Спрятать кота', 'Hide the cat') : t('Позвать кота', 'Call the cat'),
+      hint: t('Пиксель', 'Pixel'),
+      run: ui.togglePet,
+    },
+  ]
+})
 
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
@@ -123,7 +130,7 @@ function indexOf(command: Command) {
 <template>
   <Transition name="palette">
     <div v-if="paletteOpen" class="overlay" @click.self="close">
-      <div class="palette" role="dialog" aria-label="Палитра команд" @keydown="onKeydown">
+      <div class="palette" role="dialog" :aria-label="t('Палитра команд', 'Command palette')" @keydown="onKeydown">
         <div class="palette__search">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="6.5" />
@@ -133,8 +140,8 @@ function indexOf(command: Command) {
             ref="input"
             v-model="query"
             class="palette__input"
-            placeholder="Куда перейти или что сделать?"
-            aria-label="Поиск команды"
+            :placeholder="t('Куда перейти или что сделать?', 'Where to go or what to do?')"
+            :aria-label="t('Поиск команды', 'Search commands')"
           >
           <kbd class="palette__esc mono">Esc</kbd>
         </div>
@@ -161,7 +168,7 @@ function indexOf(command: Command) {
             </button>
           </div>
           <p v-if="!filtered.length" class="palette__empty">
-            Ничего не нашлось. Попробуйте «sudo» в консоли.
+            {{ t('Ничего не нашлось. Попробуйте «sudo» в консоли.', 'Nothing found. Try "sudo" in the console.') }}
           </p>
         </div>
       </div>

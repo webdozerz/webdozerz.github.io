@@ -17,6 +17,7 @@ export function useHomeUi() {
   const petVisible = useState<boolean>('home-pet', () => true)
   const snow = useState<boolean>('home-snow', () => false)
 
+  const { t } = useLocale()
   let toastTimer: ReturnType<typeof setTimeout> | undefined
 
   function syncTheme() {
@@ -56,7 +57,7 @@ export function useHomeUi() {
     catch {
       // Без хранилища выбор просто не запомнится.
     }
-    toast(petVisible.value ? 'Пиксель вернулся' : 'Пиксель ушёл спать за экран')
+    toast(petVisible.value ? t('Пиксель вернулся', 'Pixel is back') : t('Пиксель ушёл спать за экран', 'Pixel went to sleep off-screen'))
   }
 
   // Снег идёт сам с декабря по февраль (по Томску); выбор посетителя запоминается.
@@ -88,7 +89,7 @@ export function useHomeUi() {
     catch {
       // Выбор просто не запомнится.
     }
-    toast(snow.value ? 'Пошёл снег' : 'Снег закончился')
+    toast(snow.value ? t('Пошёл снег', 'It\'s snowing') : t('Снег закончился', 'The snow has stopped'))
   }
 
   function toast(text: string) {
@@ -100,7 +101,7 @@ export function useHomeUi() {
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(contacts.email)
-      toast(`Скопировано: ${contacts.email}`)
+      toast(`${t('Скопировано', 'Copied')}: ${contacts.email}`)
     }
     catch {
       toast(contacts.email)
@@ -109,7 +110,7 @@ export function useHomeUi() {
 
   function toggleBlueprint() {
     blueprint.value = !blueprint.value
-    toast(blueprint.value ? 'Режим чертежа включён' : 'Режим чертежа выключен')
+    toast(blueprint.value ? t('Режим чертежа включён', 'Blueprint mode on') : t('Режим чертежа выключен', 'Blueprint mode off'))
   }
 
   function scrollTo(id: string) {

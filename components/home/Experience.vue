@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import type { CaseStudy } from '~/data/profile'
-import { jobs, sketchCaptions } from '~/data/profile'
+
+const { t } = useLocale()
+const { jobs, sketchCaptions } = useProfile()
 
 // Порядок и подписи строк кейса: задача → роль → решение → результат.
 const caseRows: { key: keyof CaseStudy, label: string }[] = [
-  { key: 'task', label: 'Задача' },
-  { key: 'role', label: 'Роль' },
-  { key: 'decision', label: 'Решение' },
-  { key: 'result', label: 'Результат' },
+  { key: 'task', label: t('Задача', 'Challenge') },
+  { key: 'role', label: t('Роль', 'Role') },
+  { key: 'decision', label: t('Решение', 'Approach') },
+  { key: 'result', label: t('Результат', 'Result') },
 ]
 </script>
 
@@ -53,14 +55,14 @@ const caseRows: { key: keyof CaseStudy, label: string }[] = [
                   </dd>
                 </div>
               </dl>
-              <ul class="chips" aria-label="Стек">
+              <ul class="chips" :aria-label="t('Стек', 'Stack')">
                 <li v-for="tech in project.stack" :key="tech" class="chip">
                   {{ tech }}
                 </li>
               </ul>
               <details class="case__more">
                 <summary class="case__more-toggle mono">
-                  Подробнее
+                  {{ t('Подробнее', 'More details') }}
                 </summary>
                 <ul class="points">
                   <li v-for="point in project.points" :key="point">
@@ -78,7 +80,7 @@ const caseRows: { key: keyof CaseStudy, label: string }[] = [
           </div>
 
           <template v-else>
-            <ul class="chips" aria-label="Стек">
+            <ul class="chips" :aria-label="t('Стек', 'Stack')">
               <li v-for="tech in project.stack" :key="tech" class="chip">
                 {{ tech }}
               </li>

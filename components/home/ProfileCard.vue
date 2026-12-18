@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Карточка профиля с фото: лёгкий 3D-наклон за курсором и голографический отсвет.
 // По мотивам ProfileCard из Vue Bits (David Haz), упрощённая своя реализация.
-import { contacts, profile } from '~/data/profile'
+const { contacts, profile } = useProfile()
 
 const MAX_TILT = 7 // градусов
 

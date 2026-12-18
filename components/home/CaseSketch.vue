@@ -5,7 +5,9 @@ import type { SketchKind } from '~/data/profile'
 
 const props = defineProps<{ kind: SketchKind }>()
 
-const labels: Record<SketchKind, string> = {
+const { en } = useLocale()
+
+const labelsRu: Record<SketchKind, string> = {
   terminal: 'Схема торгового терминала: список пар, свечной график, стакан и форма ордера',
   admin: 'Схема админ-панели: меню, карточки показателей, график и таблица заявок',
   exchange: 'Схема обменника: форма обмена с таймером курса и шаги заказа',
@@ -13,6 +15,17 @@ const labels: Record<SketchKind, string> = {
   kit: 'Схема UI-кита: кнопки, поля, переключатели, чипы и таблица',
   tools: 'Схема инструмента: страница ТЗ превращается в задачи на канбан-доске',
 }
+
+const labelsEn: Record<SketchKind, string> = {
+  terminal: 'Trading terminal diagram: pair list, candlestick chart, order book and order form',
+  admin: 'Admin panel diagram: menu, metric cards, chart and request table',
+  exchange: 'Exchange diagram: exchange form with a rate timer and order steps',
+  cms: 'Multilingual website diagram: language switcher and a page in LTR and RTL',
+  kit: 'UI kit diagram: buttons, inputs, toggles, chips and a table',
+  tools: 'Tool diagram: a spec page turns into tasks on a kanban board',
+}
+
+const labels = en.value ? labelsEn : labelsRu
 
 // Детерминированные «данные» для графиков — чтобы эскиз не менялся между рендерами.
 const candles = [52, 58, 55, 62, 60, 66, 63, 59, 64, 70, 68, 74, 71, 77].map((close, i, arr) => {

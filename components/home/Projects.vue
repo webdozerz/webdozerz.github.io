@@ -1,18 +1,21 @@
 <script setup lang="ts">
 import { cases } from '~/data/cases'
-import { petProjects } from '~/data/profile'
+import { casesEn } from '~/data/profile.en'
 import type { PetProject } from '~/data/profile'
+
+const { en, t } = useLocale()
+const { petProjects } = useProfile()
 
 // Кейсы для заказчиков идут первыми; в резюме (petProjects) они не попадают.
 const items: PetProject[] = [
   ...cases.map(c => ({
-    title: c.title,
-    kind: 'Кейс · ' + c.date,
-    description: c.lead,
+    title: en.value ? casesEn[c.slug]?.title ?? c.title : c.title,
+    kind: t('Кейс · ', 'Case study · ') + (en.value ? casesEn[c.slug]?.date ?? c.date : c.date),
+    description: en.value ? casesEn[c.slug]?.lead ?? c.lead : c.lead,
     stack: c.tags,
     links: [
-      { label: 'Читать кейс', href: `/cases/${c.slug}/`, internal: true },
-      { label: 'Все кейсы', href: '/cases/', internal: true },
+      { label: t('Читать кейс', 'Read the case (in Russian)'), href: `/cases/${c.slug}/`, internal: true },
+      { label: t('Все кейсы', 'All cases'), href: '/cases/', internal: true },
     ],
   })),
   ...petProjects,

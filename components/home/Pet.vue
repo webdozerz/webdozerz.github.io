@@ -153,7 +153,9 @@ const ITEMS: Record<ItemKind, string[]> = {
   ],
 }
 
-const PHRASES = [
+const { t } = useLocale()
+
+const PHRASES_RU = [
   'Мяу. Я тут отвечаю за UI.',
   'Нажми ⌘K — там всё самое нужное.',
   'Попробуй клавишу ~. Только никому.',
@@ -192,7 +194,48 @@ const PHRASES = [
   'Белые лапки — чтобы не оставлять следов в коде.',
 ]
 
-const EVENT_LINES: Record<ItemKind, { start: string, done: string[] }> = {
+const PHRASES_EN = [
+  'Meow. I\'m in charge of the UI here.',
+  'Press ⌘K — everything useful is in there.',
+  'Try the ~ key. Just don\'t tell anyone.',
+  'Code review passed: purr.',
+  'Never deploy on a Friday. Says the cat.',
+  'I have 9 lives and 0 failing tests.',
+  'Meow means "message Ilya on Telegram".',
+  '3,000 commits in a year. I saw every one.',
+  'I\'m pixelated, but I catch real bugs.',
+  'TypeScript strict? Purr, approved.',
+  'any in the code? Hisss!',
+  'I sleep 16 hours a day. The rest is code review.',
+  'Prod is down? Not me. I was lying on the keyboard.',
+  'Tests first, then feed the cat. Or the other way round.',
+  'I\'m a Senior too. Senior in purring.',
+  'Walked along the header, found a bug. Kidding, there isn\'t one.',
+  'Broke the layout? No, I just lay down here.',
+  'Know the Konami code? ↑↑↓↓←→←→BA.',
+  'Dark theme is the best theme. Like a night for hunting.',
+  'console.log(\'meow\')',
+  'git push --force? Over my dead body. A pixelated one.',
+  'I purr at 60 fps.',
+  'Feed me a GitHub star.',
+  'Vue or React? Meow. Case closed.',
+  'I\'m not lazy. I\'m waiting for a promise to resolve.',
+  'I work remotely: from the windowsill.',
+  'If you stare at the header long enough, the header stares back.',
+  'It\'s not a bug, it\'s a cat.',
+  'My favorite hook is onMeownted.',
+  'Why a mouse when you have me?',
+  'Task estimated at 3 story points and 2 treats.',
+  'There\'s a sudo hire-me command in the console. Get the hint?',
+  'I\'m modeled on a real cat. His name is Pixel too.',
+  'The real Pixel is probably asleep in an armchair right now.',
+  'The stripes aren\'t a bug, it\'s the design system.',
+  'White paws — so I leave no traces in the code.',
+]
+
+const PHRASES = t(PHRASES_RU, PHRASES_EN)
+
+const EVENT_LINES_RU: Record<ItemKind, { start: string, done: string[] }> = {
   yarn: {
     start: 'Клубок!',
     done: ['Поймал! Клубок мой.', 'Распутаю к следующему спринту.', 'Нитки — это просто очень длинные строки.'],
@@ -210,6 +253,27 @@ const EVENT_LINES: Record<ItemKind, { start: string, done: string[] }> = {
     done: ['If I fits, I sits.', 'Коробка — лучший деплой-таргет.', 'Я в контейнере. Почти Docker.'],
   },
 }
+
+const EVENT_LINES_EN: Record<ItemKind, { start: string, done: string[] }> = {
+  yarn: {
+    start: 'Yarn!',
+    done: ['Got it! The yarn is mine.', 'I\'ll untangle it by the next sprint.', 'Yarn is just a very long string.'],
+  },
+  bug: {
+    start: 'Oh, a bug!',
+    done: ['Bug caught. Closing the ticket in Jira.', 'One bug fewer. How many are left… I won\'t say.', 'Caught and covered with a test.'],
+  },
+  fish: {
+    start: 'A fish?!',
+    done: ['Yum. Better than any bonus.', 'Fish! Code review approved.', 'Thanks. Now I can work until evening.'],
+  },
+  box: {
+    start: 'A box!',
+    done: ['If I fits, I sits.', 'A box is the best deploy target.', 'I\'m in a container. Almost Docker.'],
+  },
+}
+
+const EVENT_LINES = t(EVENT_LINES_RU, EVENT_LINES_EN)
 
 const { petVisible, toast, theme } = useHomeUi()
 
@@ -472,7 +536,7 @@ function onClick() {
     awakeUntil = performance.now() + 15_000
     mode.value = 'sit'
     modeUntil = performance.now() + 2500
-    say('Мрр… ещё пять минут.')
+    say(t('Мрр… ещё пять минут.', 'Mrr… five more minutes.'))
     return
   }
 
@@ -486,8 +550,8 @@ function onClick() {
   setTimeout(() => (hearts.value = hearts.value.filter(h => h !== id)), 900)
 
   if (clicks === 7) {
-    say('Ладно, ты мне нравишься.', 3200)
-    toast('Достижение: погладить кота 7 раз')
+    say(t('Ладно, ты мне нравишься.', 'Okay, I like you.'), 3200)
+    toast(t('Достижение: погладить кота 7 раз', 'Achievement: pet the cat 7 times'))
     return
   }
 
@@ -534,10 +598,16 @@ function start() {
 onMounted(start)
 
 // Кот реагирует на смену темы. При загрузке тема подтягивается из localStorage — эту смену пропускаем.
-const THEME_LINES = {
-  light: ['Ярко! Дайте прищуриться.', 'Кто включил солнце?', 'Светлая тема? Смело.'],
-  dark: ['Вот, другое дело.', 'Глаза отдыхают. Мур.', 'Тёмная тема — моя стихия.'],
-}
+const THEME_LINES = t(
+  {
+    light: ['Ярко! Дайте прищуриться.', 'Кто включил солнце?', 'Светлая тема? Смело.'],
+    dark: ['Вот, другое дело.', 'Глаза отдыхают. Мур.', 'Тёмная тема — моя стихия.'],
+  },
+  {
+    light: ['So bright! Let me squint.', 'Who turned on the sun?', 'Light theme? Bold.'],
+    dark: ['That\'s better.', 'Easy on the eyes. Purr.', 'Dark theme is my element.'],
+  },
+)
 let themeTimer: ReturnType<typeof setTimeout> | undefined
 let themeArmed = false
 onMounted(() => setTimeout(() => (themeArmed = true), 1000))
@@ -633,7 +703,7 @@ const fits = computed(() => trackWidth.value >= MIN_TRACK)
         type="button"
         class="pet__body"
         :class="{ 'pet__body--jump': jumping }"
-        aria-label="Кот Пиксель. Погладить"
+        :aria-label="t('Кот Пиксель. Погладить', 'Pixel the cat. Pet him')"
         @click="onClick"
       >
         <svg

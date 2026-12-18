@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const { theme, toggleTheme, paletteOpen, scrollTo, snow, toggleSnow } = useHomeUi()
+const { en, t } = useLocale()
 
 const nav = [
-  { id: 'experience', label: 'Опыт' },
-  { id: 'projects', label: 'Проекты' },
-  { id: 'skills', label: 'Навыки' },
-  { id: 'contact', label: 'Контакты' },
+  { id: 'experience', label: t('Опыт', 'Experience') },
+  { id: 'projects', label: t('Проекты', 'Projects') },
+  { id: 'skills', label: t('Навыки', 'Skills') },
+  { id: 'contact', label: t('Контакты', 'Contact') },
 ]
 
 const active = ref('')
@@ -48,11 +49,11 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header" :class="{ 'site-header--scrolled': scrolled }">
     <div class="site-header__inner shell">
-      <a href="#top" class="logo" aria-label="Наверх" @click.prevent="scrollTo('top')">
+      <a href="#top" class="logo" :aria-label="t('Наверх', 'Back to top')" @click.prevent="scrollTo('top')">
         <span class="logo__path">~/</span>a<span class="logo__rest">ndryushov</span><span class="logo__tail" aria-hidden="true"><span class="logo__tld">.me</span><span class="logo__cursor">_</span></span>
       </a>
 
-      <nav class="nav" aria-label="Разделы">
+      <nav class="nav" :aria-label="t('Разделы', 'Sections')">
         <a
           v-for="item in nav"
           :key="item.id"
@@ -61,8 +62,8 @@ onBeforeUnmount(() => {
           :class="{ 'nav__link--active': active === item.id }"
           @click.prevent="scrollTo(item.id)"
         >{{ item.label }}</a>
-        <NuxtLink to="/cases/" class="nav__link">Кейсы</NuxtLink>
-        <NuxtLink to="/resume" class="nav__link">Резюме</NuxtLink>
+        <NuxtLink to="/cases/" class="nav__link" :hreflang="en ? 'ru' : undefined">{{ t('Кейсы', 'Cases') }}</NuxtLink>
+        <NuxtLink :to="en ? '/resume/en' : '/resume'" class="nav__link">{{ t('Резюме', 'Resume') }}</NuxtLink>
       </nav>
 
       <div class="site-header__track">
@@ -72,17 +73,25 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="site-header__actions">
-        <button class="cmdk" type="button" aria-label="Открыть палитру команд" @click="paletteOpen = true">
-          <span class="cmdk__label">Меню</span>
+        <NuxtLink
+          :to="en ? '/' : '/en'"
+          class="icon-btn lang-btn mono"
+          :hreflang="en ? 'ru' : 'en'"
+          :lang="en ? 'ru' : 'en'"
+          :aria-label="en ? 'Русская версия' : 'English version'"
+          :title="en ? 'Русская версия' : 'English version'"
+        >{{ en ? 'RU' : 'EN' }}</NuxtLink>
+        <button class="cmdk" type="button" :aria-label="t('Открыть палитру команд', 'Open the command palette')" @click="paletteOpen = true">
+          <span class="cmdk__label">{{ t('Меню', 'Menu') }}</span>
           <kbd class="cmdk__kbd">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
         </button>
         <button
           class="icon-btn"
           :class="{ 'icon-btn--on': snow }"
           type="button"
-          :aria-label="snow ? 'Остановить снег' : 'Включить снег'"
+          :aria-label="snow ? t('Остановить снег', 'Stop the snow') : t('Включить снег', 'Let it snow')"
           :aria-pressed="snow"
-          :title="snow ? 'Остановить снег' : 'Включить снег'"
+          :title="snow ? t('Остановить снег', 'Stop the snow') : t('Включить снег', 'Let it snow')"
           @click="toggleSnow"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -92,7 +101,7 @@ onBeforeUnmount(() => {
         <button
           class="icon-btn"
           type="button"
-          :aria-label="theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'"
+          :aria-label="theme === 'dark' ? t('Включить светлую тему', 'Switch to light theme') : t('Включить тёмную тему', 'Switch to dark theme')"
           @click="toggleTheme"
         >
           <svg v-if="theme === 'dark'" viewBox="0 0 24 24" aria-hidden="true">
@@ -268,6 +277,13 @@ onBeforeUnmount(() => {
     font-family: var(--h-mono);
     font-size: 11px;
   }
+}
+
+.lang-btn {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
 }
 
 .icon-btn {
