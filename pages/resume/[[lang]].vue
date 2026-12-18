@@ -1,17 +1,70 @@
 <script setup lang="ts">
 import '~/assets/scss/home.scss'
 import { contacts, education, jobs, petProjects, profile, siteUrl, skills, stats } from '~/data/profile'
+import { educationEn, jobsEn, petProjectsEn, profileEn, skillsEn, statsEn } from '~/data/profile.en'
 
-// Резюме одной страницей. Кнопка скачивает public/resume.pdf — его собирает `npm run resume:pdf` из этой же страницы.
+// Резюме одной страницей: /resume — на русском, /resume/en — на английском.
+// Кнопка скачивает PDF своего языка — его собирает `npm run resume:pdf` из этой же страницы.
+definePageMeta({ validate: route => !route.params.lang || route.params.lang === 'en' })
+
+const route = useRoute()
+const en = route.params.lang === 'en'
+
+const data = en
+  ? { profile: profileEn, stats: statsEn, jobs: jobsEn, petProjects: petProjectsEn, skills: skillsEn, education: educationEn }
+  : { profile, stats, jobs, petProjects, skills, education }
+
+const t = en
+  ? {
+      back: '← Website',
+      pdf: 'Download PDF',
+      pdfHref: '/resume-en.pdf',
+      format: 'Work format',
+      about: 'About',
+      experience: 'Experience',
+      pet: 'Pet projects',
+      skills: 'Skills',
+      education: 'Education',
+    }
+  : {
+      back: '← На сайт',
+      pdf: 'Скачать PDF',
+      pdfHref: '/resume.pdf',
+      format: 'Формат работы',
+      about: 'О себе',
+      experience: 'Опыт работы',
+      pet: 'Пет-проекты',
+      skills: 'Навыки',
+      education: 'Образование',
+    }
+
+const pageUrl = `${siteUrl}${en ? '/resume/en' : '/resume'}`
+
 useHomeHead()
-useSeoMeta({
-  title: 'Резюме — Илья Андрюшов, Frontend-разработчик',
-  description: 'Резюме Ильи Андрюшова: Frontend-разработчик (Senior), Vue 3, Nuxt, TypeScript.',
-  ogTitle: 'Резюме — Илья Андрюшов',
-  ogDescription: 'Frontend-разработчик (Senior): Vue 3, Nuxt, TypeScript.',
-  ogUrl: `${siteUrl}/resume`,
+useHead({
+  htmlAttrs: { lang: en ? 'en' : 'ru' },
+  link: [
+    { rel: 'canonical', href: pageUrl },
+    { rel: 'alternate', hreflang: 'ru', href: `${siteUrl}/resume` },
+    { rel: 'alternate', hreflang: 'en', href: `${siteUrl}/resume/en` },
+  ],
 })
-useHead({ link: [{ rel: 'canonical', href: `${siteUrl}/resume` }] })
+useSeoMeta(en
+  ? {
+      title: 'Resume — Ilya Andryushov, Frontend Developer',
+      description: 'Resume of Ilya Andryushov: Senior Frontend Developer, Vue 3, Nuxt, TypeScript.',
+      ogTitle: 'Resume — Ilya Andryushov',
+      ogDescription: 'Senior Frontend Developer: Vue 3, Nuxt, TypeScript.',
+      ogLocale: 'en_US',
+      ogUrl: pageUrl,
+    }
+  : {
+      title: 'Резюме — Илья Андрюшов, Frontend-разработчик',
+      description: 'Резюме Ильи Андрюшова: Frontend-разработчик (Senior), Vue 3, Nuxt, TypeScript.',
+      ogTitle: 'Резюме — Илья Андрюшов',
+      ogDescription: 'Frontend-разработчик (Senior): Vue 3, Nuxt, TypeScript.',
+      ogUrl: pageUrl,
+    })
 
 const ui = useHomeUi()
 onMounted(() => ui.syncTheme())
@@ -30,25 +83,31 @@ function emphasize(text: string) {
   <div class="home resume-page">
     <div class="resume-page__bar">
       <NuxtLink to="/" class="resume-page__back">
-        ← На сайт
+        {{ t.back }}
       </NuxtLink>
-      <a href="/resume.pdf" download="Andryushov-Ilya-Frontend.pdf" class="h-btn h-btn--primary resume-page__print">
-        Скачать PDF
-      </a>
+      <div class="resume-page__actions">
+        <nav class="resume-page__lang mono" aria-label="Language">
+          <NuxtLink to="/resume" :aria-current="en ? undefined : 'page'" :class="{ 'is-active': !en }" hreflang="ru" lang="ru">RU</NuxtLink>
+          <NuxtLink to="/resume/en" :aria-current="en ? 'page' : undefined" :class="{ 'is-active': en }" hreflang="en" lang="en">EN</NuxtLink>
+        </nav>
+        <a :href="t.pdfHref" :download="en ? 'Andryushov-Ilya-Frontend-EN.pdf' : 'Andryushov-Ilya-Frontend.pdf'" class="h-btn h-btn--primary resume-page__print">
+          {{ t.pdf }}
+        </a>
+      </div>
     </div>
 
     <article class="resume">
       <header class="resume__head">
-        <img src="/photo-320.jpg" :alt="`${profile.firstName} ${profile.lastName}`" class="resume__photo" width="320" height="320">
+        <img src="/photo-320.jpg" :alt="`${data.profile.firstName} ${data.profile.lastName}`" class="resume__photo" width="320" height="320">
         <div class="resume__intro">
         <h1 class="resume__name">
-          {{ profile.firstName }} {{ profile.lastName }}
+          {{ data.profile.firstName }} {{ data.profile.lastName }}
         </h1>
         <p class="resume__role">
-          <b>{{ profile.grade }} {{ profile.role }}</b> · {{ profile.stackLine }} · {{ profile.city }}
+          <b>{{ data.profile.grade }} {{ data.profile.role }}</b> · {{ data.profile.stackLine }} · {{ data.profile.city }}
         </p>
         <p class="resume__format">
-          Формат работы: {{ profile.workFormat }}
+          {{ t.format }}: {{ data.profile.workFormat }}
         </p>
         <ul class="resume__contacts mono">
           <li><a :href="`mailto:${contacts.email}`">{{ contacts.email }}</a></li>
@@ -60,7 +119,7 @@ function emphasize(text: string) {
       </header>
 
       <dl class="resume__stats">
-        <div v-for="item in stats" :key="item.label" class="resume__stat">
+        <div v-for="item in data.stats" :key="item.label" class="resume__stat">
           <dt>{{ item.value }}</dt>
           <dd>{{ item.label }}</dd>
         </div>
@@ -68,18 +127,18 @@ function emphasize(text: string) {
 
       <section class="resume__section">
         <h2 class="resume__h2 mono">
-          О себе
+          {{ t.about }}
         </h2>
         <p class="resume__text">
-          {{ profile.leadIntro }} {{ profile.lead }} {{ profile.about }}
+          {{ data.profile.leadIntro }} {{ data.profile.lead }} {{ data.profile.about }}
         </p>
       </section>
 
       <section class="resume__section">
         <h2 class="resume__h2 mono">
-          Опыт работы
+          {{ t.experience }}
         </h2>
-        <div v-for="job in jobs" :key="job.company" class="resume__job">
+        <div v-for="job in data.jobs" :key="job.company" class="resume__job">
           <div class="resume__row">
             <h3 class="resume__h3">
               {{ job.company }} — {{ job.role }}
@@ -133,10 +192,10 @@ function emphasize(text: string) {
 
       <section class="resume__section">
         <h2 class="resume__h2 mono">
-          Пет-проекты
+          {{ t.pet }}
         </h2>
         <ul class="resume__list">
-          <li v-for="project in petProjects" :key="project.title">
+          <li v-for="project in data.petProjects" :key="project.title">
             <strong>{{ project.title }}</strong> ({{ project.kind }}) — {{ project.description }}
           </li>
         </ul>
@@ -144,10 +203,10 @@ function emphasize(text: string) {
 
       <section class="resume__section">
         <h2 class="resume__h2 mono">
-          Навыки
+          {{ t.skills }}
         </h2>
         <dl class="resume__skills">
-          <div v-for="row in skills" :key="row.area" class="resume__skill">
+          <div v-for="row in data.skills" :key="row.area" class="resume__skill">
             <dt>{{ row.area }}</dt>
             <dd>{{ row.items }}</dd>
           </div>
@@ -156,10 +215,10 @@ function emphasize(text: string) {
 
       <section class="resume__section">
         <h2 class="resume__h2 mono">
-          Образование
+          {{ t.education }}
         </h2>
         <p class="resume__text">
-          {{ education.place }}, {{ education.degree }}, {{ education.period }}
+          {{ data.education.place }}, {{ data.education.degree }}, {{ data.education.period }}
         </p>
       </section>
     </article>
@@ -178,6 +237,37 @@ function emphasize(text: string) {
     max-width: 860px;
     margin: 0 auto;
     padding: 24px 0;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__lang {
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--h-line);
+    border-radius: 8px;
+    font-size: 12px;
+
+    a {
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: var(--h-muted);
+      text-decoration: none;
+      transition: color 0.2s, background-color 0.2s;
+
+      &:hover {
+        color: var(--h-text);
+      }
+
+      &.is-active {
+        background: var(--h-line);
+        color: var(--h-text);
+      }
+    }
   }
 
   &__back {
