@@ -111,6 +111,7 @@ const label = computed(() => `Учёба с сентября ${STC_START} по �
 
     p {
       max-width: 40cqi;
+      min-height: 3.9em; // три строки: год в центре не сдвигается от длины квалификации
       margin-top: 2cqi;
       font-size: clamp(13px, 3.1cqi, 17px);
       line-height: 1.3;
@@ -149,6 +150,12 @@ const label = computed(() => `Учёба с сентября ${STC_START} по �
 @media (prefers-reduced-motion: reduce) {
   .stc-dial__year * {
     animation: none !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .stc-dial__mid p {
+    min-height: 5.2em;
   }
 }
 </style>

@@ -32,7 +32,7 @@ const places = computed(() => props.spec.places[pick.value.base][pick.value.form
         <button v-for="s in stcSpecs" :key="s.id" type="button" :aria-pressed="pick.spec === s.id" @click="pick.spec = s.id">{{ s.short }}</button>
       </div>
     </fieldset>
-    <dl class="stc-pick__facts" aria-live="polite">
+    <dl class="stc-pick__facts" :class="{ 'is-steady': choose }" aria-live="polite">
       <div>
         <dt>Учиться</dt>
         <dd>{{ spec.term[pick.base].replace(' месяцев', ' мес.') }}</dd>
@@ -81,8 +81,7 @@ const places = computed(() => props.spec.places[pick.value.base][pick.value.form
 
   & &__facts {
     display: grid;
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.75fr) minmax(0, 1.2fr);
     gap: 16px 24px;
     margin: 6px 0 0;
 
@@ -97,6 +96,11 @@ const places = computed(() => props.spec.places[pick.value.base][pick.value.form
       font-size: 19px;
       font-weight: 500;
       line-height: 1.25;
+    }
+
+    // Место под две строки испытаний держим всегда, иначе при смене специальности кнопки ниже прыгают.
+    &.is-steady > :last-child dd {
+      min-height: 2.5em;
     }
   }
 
