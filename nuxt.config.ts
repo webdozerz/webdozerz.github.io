@@ -8,6 +8,9 @@ const redesignRoutes = readdirSync("pages/redesign")
   .map((f) => `/redesign/${f.replace(/\.vue$/, "")}/`);
 
 export default defineNuxtConfig({
+  // dist — ссылка на .output/public после nuxt generate. Nuxt её не пропускает: dev-сервер вешал слежение на 18 000
+  // собранных файлов, упирался в EMFILE и стартовал минутами. Остальные папки — тоже не исходники сайта.
+  ignore: ["/dist", "/graft", "/.redesign", "/.claude"],
   devtools: { enabled: false },
   css: ["~/assets/css/main.scss"],
   app: {
