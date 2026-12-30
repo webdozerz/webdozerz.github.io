@@ -26,6 +26,7 @@ const commands = computed<Command[]>(() => {
   const tools = t('Инструменты', 'Tools')
   const settings = t('Настройки', 'Settings')
   return [
+    { id: 'works', group: sections, label: t('Выполненные работы', 'Client work'), run: () => ui.scrollTo('works') },
     { id: 'experience', group: sections, label: t('Опыт работы', 'Experience'), run: () => ui.scrollTo('experience') },
     { id: 'projects', group: sections, label: t('Проекты', 'Projects'), run: () => ui.scrollTo('projects') },
     { id: 'skills', group: sections, label: t('Навыки и образование', 'Skills and education'), run: () => ui.scrollTo('skills') },

@@ -291,10 +291,15 @@ export const sketchCaptionsEn: Record<SketchKind, string> = {
 }
 
 // Карточки кейсов на /en: сами страницы кейсов только на русском.
-export const casesEn: Record<string, { title: string, lead: string, date: string }> = {
+export const casesEn: Record<string, { title: string, short: string, date: string }> = {
+  '22bee': {
+    title: 'Redesign of the Honey & Combs website',
+    short: 'A price list that does the math instead of “leave your phone number”: buyers pick honey varieties, see the weight, wholesale price and total, and send a ready order.',
+    date: 'December 2026',
+  },
   olimpfish: {
     title: 'Redesign of the Olimp Fish online store',
-    lead: 'A free concept sent as a cold pitch turned into a paid project: in three days I moved the new design onto their WordPress and WooCommerce without touching the store logic. Prices, delivery, payment, forms and emails work as before.',
+    short: 'A new design on their existing WordPress and WooCommerce: weight and price are visible right away, while orders, delivery, payment and emails work as before.',
     date: 'November 2026',
   },
 }

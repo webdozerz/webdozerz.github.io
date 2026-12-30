@@ -3,6 +3,7 @@ const { theme, toggleTheme, paletteOpen, scrollTo, snow, toggleSnow } = useHomeU
 const { en, t } = useLocale()
 
 const nav = [
+  { id: 'works', label: t('Работы', 'Work') },
   { id: 'experience', label: t('Опыт', 'Experience') },
   { id: 'projects', label: t('Проекты', 'Projects') },
   { id: 'skills', label: t('Навыки', 'Skills') },
@@ -62,7 +63,6 @@ onBeforeUnmount(() => {
           :class="{ 'nav__link--active': active === item.id }"
           @click.prevent="scrollTo(item.id)"
         >{{ item.label }}</a>
-        <NuxtLink to="/cases/" class="nav__link" :hreflang="en ? 'ru' : undefined">{{ t('Кейсы', 'Cases') }}</NuxtLink>
         <NuxtLink :to="en ? '/resume/en' : '/resume'" class="nav__link">{{ t('Резюме', 'Resume') }}</NuxtLink>
       </nav>
 

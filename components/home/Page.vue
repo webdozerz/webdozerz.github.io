@@ -103,15 +103,19 @@ onBeforeUnmount(() => {
     <main>
       <HomeHero />
 
-      <HomeSection id="experience" index="01" :title="t('Опыт', 'Experience')">
+      <HomeSection id="works" index="01" :title="t('Выполненные работы', 'Client work')">
+        <HomeWorks />
+      </HomeSection>
+
+      <HomeSection id="experience" index="02" :title="t('Опыт', 'Experience')">
         <HomeExperience />
       </HomeSection>
 
-      <HomeSection id="projects" index="02" :title="t('Проекты', 'Projects')">
+      <HomeSection id="projects" index="03" :title="t('Проекты', 'Projects')">
         <HomeProjects />
       </HomeSection>
 
-      <HomeSection id="skills" index="03" :title="t('Навыки', 'Skills')">
+      <HomeSection id="skills" index="04" :title="t('Навыки', 'Skills')">
         <HomeSkills />
       </HomeSection>
 

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { contacts } from '~/data/profile'
+import { business, contacts } from '~/data/profile'
 
 const { t } = useLocale()
-const { profile } = useProfile()
 
 const { copyEmail, terminalOpen } = useHomeUi()
 
@@ -17,7 +16,7 @@ const links = [
   <section id="contact" class="contact">
     <div class="shell contact__grid">
       <div class="contact__main">
-      <span class="contact__index mono">04</span>
+      <span class="contact__index mono">05</span>
       <h2 class="contact__title">
         {{ t('Есть задача или вакансия?', 'Have a project or a role?') }}<br>
         <span class="contact__muted">{{ t('Напишите, обсудим.', 'Drop me a line.') }}</span>
@@ -49,7 +48,11 @@ const links = [
 
     <footer class="shell">
       <div class="footer mono">
-        <span>© {{ new Date().getFullYear() }} {{ profile.firstName }} {{ profile.lastName }}</span>
+        <p class="footer__legal">
+          <span>© {{ new Date().getFullYear() }} {{ t(business.name, business.nameEn) }}</span>
+          <span>{{ t('ИНН', 'INN') }} {{ business.inn }}</span>
+          <span>{{ t('ОГРНИП', 'OGRNIP') }} {{ business.ogrnip }}</span>
+        </p>
         <button type="button" class="footer__egg" @click="terminalOpen = true">
           {{ t('Подсказка: нажмите', 'Tip: press') }} <kbd>~</kbd>
         </button>
@@ -159,6 +162,19 @@ const links = [
   padding-bottom: 40px;
   color: var(--h-faint);
   font-size: 12px;
+
+  // Реквизиты переносятся целыми частями: номер не рвётся посередине.
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0;
+    color: var(--h-muted);
+
+    span {
+      white-space: nowrap;
+    }
+  }
 
   &__egg {
     padding: 0;

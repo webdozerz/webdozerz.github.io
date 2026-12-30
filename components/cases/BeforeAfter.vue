@@ -8,6 +8,7 @@ const props = defineProps<{
   title: string
   before?: string
   after?: string
+  partial?: boolean // кадр — часть страницы: целого снимка …-d-full.webp нет, открываем сам кадр
 }>()
 
 const device = ref<'d' | 'm'>('d')
@@ -22,7 +23,7 @@ const sides = computed(() => [
 
 function open(side: 'before' | 'after', label: string) {
   zoom.value = {
-    src: device.value === 'd' ? src(side, '-full') : src(side),
+    src: device.value === 'd' && !props.partial ? src(side, '-full') : src(side),
     alt: `${props.title}, ${label.toLowerCase()} редизайна`,
   }
 }
@@ -76,7 +77,7 @@ onBeforeUnmount(() => {
             loading="lazy"
             decoding="async"
           >
-          <span class="ba__zoom mono">{{ device === 'd' ? 'вся страница' : 'крупнее' }} ↗</span>
+          <span class="ba__zoom mono">{{ device === 'd' && !partial ? 'вся страница' : 'крупнее' }} ↗</span>
         </button>
         <p v-if="side.note" class="ba__note">
           {{ side.note }}

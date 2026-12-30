@@ -1,0 +1,449 @@
+// Страницы кейсов /cases/<slug>/: шапка, факты, содержание, текст, призыв. Всё внутри .post.
+.post {
+  padding: 28px 0 96px;
+
+  > .shell {
+    max-width: 1280px;
+  }
+
+  &__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--h-faint);
+    font-size: 13px;
+
+    a {
+      color: var(--h-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+
+      &:hover {
+        color: var(--h-accent);
+      }
+    }
+  }
+
+  &__head {
+    max-width: 820px;
+    margin: 52px 0 36px;
+  }
+
+  &__kicker {
+    color: var(--h-accent);
+    font-size: 12px;
+  }
+
+  &__title {
+    margin: 12px 0 0;
+    font-size: clamp(30px, 5.2vw, 52px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  &__lead {
+    margin: 18px 0 0;
+    color: var(--h-text-soft);
+    font-size: clamp(16px, 1.6vw, 18px);
+    line-height: 1.6;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  // Содержание слева липкое на всю статью; текст и пары скриншотов — в правой колонке.
+  &__layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__back {
+    display: inline-block;
+    margin-top: 40px;
+    color: var(--h-muted);
+    font-size: 14px;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--h-text);
+    }
+  }
+}
+
+.post {
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0 0 56px;
+    border: 1px solid var(--h-line);
+    border-radius: 14px;
+    background: var(--h-line);
+    gap: 1px;
+    overflow: hidden;
+
+    &__row {
+      padding: 16px 18px;
+      background: var(--h-bg);
+    }
+
+    dt {
+      color: var(--h-faint);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    dd {
+      margin: 6px 0 0;
+      color: var(--h-text);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+  }
+
+  .toc {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    &__head {
+      margin-bottom: 8px;
+      padding-left: 14px;
+      color: var(--h-faint);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    &__link {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      padding: 5px 0 5px 14px;
+      color: var(--h-muted);
+      font-size: 14px;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: color 0.2s;
+
+      .mono {
+        flex-shrink: 0;
+        color: var(--h-faint);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      &:hover {
+        color: var(--h-text);
+      }
+
+      // Полоска слева, как подчёркивание активного пункта в шапке.
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 7px;
+        bottom: 7px;
+        width: 2px;
+        border-radius: 1px;
+        background: var(--h-accent);
+        opacity: 0;
+        transform: scaleY(0.4);
+        transition: opacity 0.2s, transform 0.2s;
+      }
+
+      &--active {
+        color: var(--h-text);
+
+        .mono {
+          color: var(--h-accent);
+        }
+
+        &::before {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+  }
+
+  .block {
+    padding-top: 8px;
+    scroll-margin-top: 24px;
+
+    + .block {
+      margin-top: 48px;
+    }
+
+    &--cont {
+      margin-top: 48px;
+      padding-top: 0;
+    }
+
+    h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 16px;
+      font-size: clamp(22px, 2.6vw, 28px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+
+      .mono {
+        color: var(--h-accent);
+        font-size: 13px;
+        font-weight: 400;
+      }
+    }
+
+    h3 {
+      margin: 32px 0 10px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    > h3:first-child {
+      margin-top: 0;
+    }
+
+    h2,
+    h3,
+    p,
+    .list,
+    .steps,
+    .numbers {
+      max-width: 720px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--h-text-soft);
+      font-size: 16.5px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--h-text);
+      text-decoration-color: var(--h-line-strong);
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--h-accent);
+      }
+    }
+
+    b {
+      color: var(--h-text);
+      font-weight: 600;
+    }
+  }
+
+  .list,
+  .steps {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--h-text-soft);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+  }
+
+  .list li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--h-accent);
+  }
+
+  .steps {
+    counter-reset: step;
+
+    li {
+      padding-left: 36px;
+      counter-increment: step;
+
+      &::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0.15em;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid var(--h-line-strong);
+        border-radius: 50%;
+        color: var(--h-accent);
+        font-family: var(--h-mono);
+        font-size: 12px;
+      }
+    }
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--h-line);
+    border-radius: 14px;
+    background: var(--h-line);
+    overflow: hidden;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px;
+      background: var(--h-bg);
+    }
+
+    b {
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    span {
+      color: var(--h-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+
+  .cta {
+    max-width: 720px;
+    margin-top: 48px;
+    padding: 28px;
+    border: 1px solid var(--h-line);
+    border-radius: 14px;
+    background:
+      radial-gradient(120% 120% at 0% 0%, var(--h-accent-glow), transparent 60%),
+      var(--h-surface);
+
+    &__title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    &__text {
+      margin: 10px 0 0;
+      color: var(--h-text-soft);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .post__actions {
+      margin-top: 20px;
+    }
+  }
+
+  // Пары скриншотов идут на всю ширину контейнера, между текстовыми блоками.
+  .ba {
+    margin: 28px 0 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .post {
+    .facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .post {
+    .post__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .toc {
+      position: static;
+      margin-bottom: 40px;
+      padding: 18px 20px;
+      border: 1px solid var(--h-line);
+      border-radius: 12px;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .post {
+    padding-top: 20px;
+
+    &__head {
+      margin: 36px 0 28px;
+    }
+  }
+
+  .post {
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+      margin-bottom: 40px;
+
+      &__row {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px 16px;
+      }
+
+      dd {
+        margin: 0;
+      }
+    }
+
+    .block p {
+      font-size: 16px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .post {
+    .numbers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cta {
+      padding: 22px 18px;
+    }
+
+    .post__actions .h-btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+  }
+}

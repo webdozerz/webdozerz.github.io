@@ -54,6 +54,14 @@ export type PetProject = {
 
 export const siteUrl = 'https://andryushov.me'
 
+// Статус и реквизиты для подвала главной.
+export const business = {
+  name: 'ИП Андрюшов Илья',
+  nameEn: 'Ilya Andryushov, sole proprietor (Russia)',
+  inn: '701759243507',
+  ogrnip: '326700000072910',
+}
+
 export const contacts = {
   email: 'webdozerz@gmail.com',
   telegram: 'https://t.me/web_dev_ill',
