@@ -2,6 +2,8 @@
 import BzIcon from '~/components/redesign/22bee/BzIcon.vue'
 import BzQty from '~/components/redesign/22bee/BzQty.vue'
 import BzPhone from '~/components/redesign/22bee/BzPhone.vue'
+// явно: автоимпорт Nuxt пропускает часть экспортов этого файла, и пререндер падает
+import { bzSorts, bzPath, bzSortPath, bzMoney, bzKg, bzPriceOf, bzContacts } from '~/utils/22bee'
 
 // Заявка вместо корзины: у оригинала корзины нет, оптовики оставляют телефон.
 // Здесь закупщик сам считает вес и сумму, а заявка уходит письмом на их почту — готовым текстом.
@@ -33,7 +35,7 @@ const restart = () => {
   order.clear()
   sent.value = false
 }
-const fresh = computed(() => bzSorts.filter((s) => s.stock && !order.qtyOf(s.id)))
+const fresh = computed(() => bzSorts.filter((s) => s.stock && !order.hasSort(s)))
 
 useSeoMeta({ title: 'Заявка на мёд оптом — Мёд и Соты | Концепт редизайна' })
 </script>
@@ -67,29 +69,28 @@ useSeoMeta({ title: 'Заявка на мёд оптом — Мёд и Соты 
         <div v-for="s in fresh" :key="s.id" class="bz-order__qitem">
           <img :src="s.img" :alt="s.title" width="550" height="311" loading="lazy" />
           <span><b>{{ s.short }}</b><small>от {{ bzMoney(s.tiers[1].price) }}/кг</small></span>
-          <BzQty :sort="s" />
+          <BzQty :sort="s" :tare="order.tareOf(s)" />
         </div>
       </div>
     </div>
 
     <div v-else class="bz-order__grid">
       <div class="bz-order__lines">
-        <article v-for="l in order.lines.value" :key="l.sort.id" class="bz-line">
+        <article v-for="l in order.lines.value" :key="l.key" class="bz-line">
           <NuxtLink :to="bzSortPath(l.sort.id)" class="bz-line__photo"><img :src="l.sort.img" :alt="l.sort.title" width="550" height="311" /></NuxtLink>
           <div class="bz-line__name">
             <NuxtLink :to="bzSortPath(l.sort.id)">{{ l.sort.title }}</NuxtLink>
-            <p v-if="l.sort.frames">{{ bzMoney(l.price) }}/кг · от 200 кг — {{ bzMoney(l.sort.tiers[1].price) }}/кг</p>
-            <p v-else>
-              {{ bzMoney(l.price) }}/кг<template v-if="l.bulk"> · <span class="is-ok">цена от 200 кг</span></template>
+            <p>{{ l.tare.box ? 'Ящик ≈' : 'Куботейнер' }} {{ l.tare.kg }} кг</p>
+            <p>
+              {{ bzMoney(l.price) }}/кг<template v-if="order.bulk.value"> · <span class="is-ok">цена от 200 кг</span></template>
             </p>
-            <small v-if="!l.sort.frames && l.toBulk">ещё {{ bzCubes(l.toBulk) }}&nbsp;— и&nbsp;{{ bzMoney(l.sort.tiers[1].price) }}/кг</small>
+            <small v-if="!order.bulk.value">от 200 кг в заявке — {{ bzMoney(bzPriceOf(l.sort, l.tare, true)) }}/кг</small>
           </div>
-          <div class="bz-line__qty"><BzQty :sort="l.sort" /></div>
+          <div class="bz-line__qty"><BzQty :sort="l.sort" :tare="l.tare" /></div>
           <div class="bz-line__sum">
-            <template v-if="l.sort.frames"><span>{{ bzFramesLabel(l.qty) }}</span><b>по весу</b></template>
-            <template v-else><span>{{ bzKg(l.kg) }}</span><b>{{ bzMoney(l.sum) }}</b></template>
+            <span>{{ l.tare.box ? '≈ ' : '' }}{{ bzKg(l.kg) }}</span><b>{{ bzMoney(l.sum) }}</b>
           </div>
-          <button type="button" class="bz-iconbtn bz-line__del" :aria-label="`Убрать ${l.sort.short}`" @click="order.remove(l.sort)"><BzIcon name="close" :size="20" /></button>
+          <button type="button" class="bz-iconbtn bz-line__del" :aria-label="`Убрать ${l.sort.short}, ${l.tare.kg} кг`" @click="order.remove(l.sort, l.tare)"><BzIcon name="close" :size="20" /></button>
         </article>
 
         <div class="bz-order__more">
@@ -101,13 +102,16 @@ useSeoMeta({ title: 'Заявка на мёд оптом — Мёд и Соты 
       <aside class="bz-order__side">
         <div class="bz-sum">
           <p class="bz-sum__row">
-            <span>Вес</span><b>{{ bzKg(order.kg.value) }}<template v-if="order.hasFrames.value"> + соты</template></b>
+            <span>Вес</span><b>{{ order.hasBoxes.value ? '≈ ' : '' }}{{ bzKg(order.kg.value) }}</b>
           </p>
           <p class="bz-sum__row bz-sum__row--total">
-            <span>Итого</span><b>{{ bzMoney(order.total.value) }}</b>
+            <span>Итого</span><b>{{ order.hasBoxes.value ? '≈ ' : '' }}{{ bzMoney(order.total.value) }}</b>
+          </p>
+          <p v-if="order.kg.value" class="bz-sum__bulk" :class="{ 'is-ok': order.bulk.value }">
+            {{ order.bulk.value ? 'Цена от 200 кг действует на все сорта' : `Ещё ${bzKg(order.toBulk.value)} любых сортов — и всё по цене от 200 кг` }}
           </p>
           <p class="bz-sum__note">
-            Без доставки: её оплачиваете транспортной компании при получении.<template v-if="order.hasFrames.value"> Соты считаем по весу рамок.</template>
+            Без доставки: её оплачиваете транспортной компании при получении.<template v-if="order.hasBoxes.value"> Вес ящика с сотами примерный, точную сумму назовём перед отправкой.</template>
           </p>
         </div>
 
@@ -454,6 +458,17 @@ useSeoMeta({ title: 'Заявка на мёд оптом — Мёд и Соты 
 
     &--total b {
       font-size: 24px;
+    }
+  }
+
+  &__bulk {
+    margin-top: 6px !important;
+    color: var(--bz-copper);
+    font-size: 14px;
+    font-weight: 600;
+
+    &.is-ok {
+      color: var(--bz-green);
     }
   }
 

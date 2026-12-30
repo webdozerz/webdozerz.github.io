@@ -15,13 +15,24 @@ export interface BzSort {
   img: string
   stock: boolean
   tiers: [BzTier, BzTier]
-  // соты продают рамками, остальное — куботейнерами по 34 кг
-  frames?: boolean
+  // соты продают ящиками примерно по 20 кг, остальное — куботейнерами
+  box?: boolean
+}
+// Тара: вес одной упаковки и надбавка к цене за кг
+export interface BzTare {
+  kg: number
+  add: number
+  box?: boolean
 }
 
 export const bzCube = 34
 export const bzBulk = 200
-export const bzMinFrames = 10
+export const bzTares: BzTare[] = [
+  { kg: bzCube, add: 0 },
+  { kg: 15, add: 10 },
+]
+export const bzBox: BzTare = { kg: 20, add: 0, box: true }
+export const bzTaresOf = (s: BzSort) => (s.box ? [bzBox] : bzTares)
 export const bzYear = 2026
 
 const img = (f: string) => `/redesign/22bee/img/${f}`
@@ -35,7 +46,7 @@ export const bzSorts: BzSort[] = [
   { id: 'raznotravie-temnoe', title: 'Мёд «Разнотравье тёмное»', short: 'Разнотравье тёмное', img: img('sort-dark.jpg'), stock: true, tiers: [{ from: 34, price: 250 }, { from: 200, price: 230 }] },
   { id: 'taezhnyj', title: 'Мёд «Таёжный»', short: 'Таёжный', img: img('sort-gorny.jpg'), stock: false, tiers: [{ from: 34, price: 320 }, { from: 200, price: 300 }] },
   { id: 'donnikovyj', title: 'Мёд «Донниковый»', short: 'Донниковый', img: img('sort-donnik.jpg'), stock: false, tiers: [{ from: 34, price: 530 }, { from: 200, price: 520 }] },
-  { id: 'soty', title: 'Мёд в сотах', short: 'В сотах', img: img('sort-soty.jpg'), stock: true, frames: true, tiers: [{ from: 34, price: 430 }, { from: 200, price: 420 }] },
+  { id: 'soty', title: 'Мёд в сотах', short: 'В сотах', img: img('sort-soty.jpg'), stock: true, box: true, tiers: [{ from: 20, price: 430 }, { from: 200, price: 420 }] },
 ]
 
 export const bzSort = (id: string) => bzSorts.find((s) => s.id === id)
@@ -58,12 +69,10 @@ const plural = (n: number, one: string, few: string, many: string) => {
   return many
 }
 export const bzCubes = (n: number) => `${n} ${plural(n, 'куботейнер', 'куботейнера', 'куботейнеров')}`
-export const bzFramesLabel = (n: number) => `${n} ${plural(n, 'рамка', 'рамки', 'рамок')}`
+export const bzPacks = (t: BzTare, n: number) => (t.box ? `${n} ${plural(n, 'ящик', 'ящика', 'ящиков')}` : bzCubes(n))
 
-// Ступень цены по весу сорта: до 200 кг — первая, от 200 кг — вторая
-export const bzTierOf = (s: BzSort, kg: number) => (kg >= bzBulk ? s.tiers[1] : s.tiers[0])
-// Сколько куботейнеров ещё добрать до цены «от 200 кг»
-export const bzCubesToBulk = (cubes: number) => Math.max(0, Math.ceil(bzBulk / bzCube) - cubes)
+// Цена за кг: ступень — по общему весу заявки (до 200 кг — первая, от 200 кг — вторая), плюс надбавка за тару
+export const bzPriceOf = (s: BzSort, t: BzTare, isBulk: boolean) => s.tiers[isBulk ? 1 : 0].price + t.add
 
 export const bzContacts = {
   brand: 'Мёд и Соты',

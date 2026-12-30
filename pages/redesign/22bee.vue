@@ -1,17 +1,19 @@
 <script lang="ts" setup>
 import BzIcon from '~/components/redesign/22bee/BzIcon.vue'
 import BzPriceForm from '~/components/redesign/22bee/BzPriceForm.vue'
+// явно: автоимпорт Nuxt пропускает часть экспортов этого файла, и пререндер падает
+import { bzSorts, bzPath, bzSortPath, bzMoney, bzKg, bzContacts } from '~/utils/22bee'
 
 const route = useRoute()
 const order = useBee22Order()
 const ui = useBee22Ui()
 
 useSeoMeta({
-  title: 'Мёд и Соты — алтайский мёд оптом от 230 ₽/кг | Концепт редизайна',
+  title: 'Мёд и Соты — мёд оптом с пасек Алтая от 230 ₽/кг | Концепт редизайна',
   description:
-    'Концепт редизайна сайта 22bee.ru: прайс 9 сортов алтайского мёда в куботейнерах по 34 кг, цены от 34 и от 200 кг, заявка с расчётом веса и суммы, документы пасеки и отзывы покупателей.',
+    'Концепт редизайна сайта 22bee.ru: прайс 9 сортов мёда с пасек Алтая в куботейнерах по 34 кг, цены от 34 и от 200 кг, заявка с расчётом веса и суммы, документы пасеки и отзывы покупателей.',
   ogTitle: 'Мёд и Соты — концепт редизайна',
-  ogDescription: 'Алтайский мёд оптом с собственных пасек: прайс куботейнерами, цена от 200 кг, заявка с готовым письмом, документы и отзывы.',
+  ogDescription: 'Мёд оптом с пасек Алтая: прайс куботейнерами, цена от 200 кг, заявка с готовым письмом, документы и отзывы.',
   ogImage: 'https://andryushov.me/redesign/22bee/og.jpg',
   ogType: 'website',
   robots: 'noindex, nofollow',
@@ -120,9 +122,8 @@ onBeforeUnmount(() => {
       <div class="bz-wrap bz-bar">
         <button type="button" class="bz-iconbtn bz-bar__burger" aria-label="Меню" @click="ui.menu.value = true"><BzIcon name="menu" /></button>
         <NuxtLink :to="bzPath()" class="bz-mark" aria-label="Мёд и Соты, на главную">
-          <span class="bz-mark__sign"><BzIcon name="comb" :size="24" /></span>
-          <span class="bz-mark__name">Мёд и Соты</span>
-          <span class="bz-mark__sub">алтайский мёд<br />оптом с пасек</span>
+          <img src="/redesign/22bee/img/logo.png" alt="Мёд и Соты" class="bz-mark__logo" width="402" height="273" />
+          <span class="bz-mark__sub">мёд оптом<br />с пасек Алтая</span>
         </NuxtLink>
 
         <nav class="bz-bar__nav" aria-label="Разделы">
@@ -134,8 +135,8 @@ onBeforeUnmount(() => {
           <BzIcon name="list" />
           <span class="bz-orderbtn__text">
             <template v-if="order.count.value">
-              <b>{{ order.kg.value ? bzKg(order.kg.value) : 'соты' }}</b>
-              <small>{{ order.total.value ? bzMoney(order.total.value) : 'по весу' }}</small>
+              <b>{{ bzKg(order.kg.value) }}</b>
+              <small>{{ bzMoney(order.total.value) }}</small>
             </template>
             <b v-else>Заявка</b>
           </span>
@@ -152,8 +153,7 @@ onBeforeUnmount(() => {
       <div class="bz-wrap bz-footer__grid">
         <div class="bz-footer__brand">
           <NuxtLink :to="bzPath()" class="bz-mark" aria-label="Мёд и Соты, на главную">
-            <span class="bz-mark__sign"><BzIcon name="comb" :size="24" /></span>
-            <span class="bz-mark__name">Мёд и Соты</span>
+            <img src="/redesign/22bee/img/logo.png" alt="Мёд и Соты" class="bz-mark__logo" width="402" height="273" />
           </NuxtLink>
           <p>{{ bzContacts.motto }}. Поставки натурального мёда оптом по ГОСТу с пасек Алтая.</p>
         </div>
@@ -184,7 +184,7 @@ onBeforeUnmount(() => {
       <a :href="`mailto:${bzContacts.email}`"><BzIcon name="mail" /><span>Почта</span></a>
       <NuxtLink :to="bzPath('/zayavka')" class="bz-tabbar__order" :class="{ 'is-on': isOrder, 'is-full': order.count.value }">
         <BzIcon name="list" />
-        <span>{{ order.count.value ? (order.total.value ? bzMoney(order.total.value) : bzFramesLabel(order.qtyOf('soty'))) : 'Заявка' }}</span>
+        <span>{{ order.count.value ? bzMoney(order.total.value) : 'Заявка' }}</span>
       </NuxtLink>
     </nav>
 
@@ -867,54 +867,36 @@ html.bz-lock {
   }
 }
 .bz-mark {
-  display: grid;
-  grid-template-columns: auto auto;
-  grid-template-rows: auto auto;
+  display: flex;
   align-items: center;
-  column-gap: 12px;
+  gap: 14px;
   color: var(--bz-ink);
 
-  &__sign {
-    grid-row: 1 / 3;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--bz-accent);
-    color: var(--bz-ink);
-  }
-
-  &__name {
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
+  &__logo {
+    display: block;
+    width: auto;
+    height: 60px;
   }
 
   &__sub {
     color: var(--bz-muted);
-    font-size: 12px;
-    line-height: 1.2;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .bz-footer &__logo {
+    height: 88px;
   }
 
   @media (max-width: 1199px) {
     &__sub {
       display: none;
     }
-    &__name {
-      grid-row: 1 / 3;
-    }
   }
   @media (max-width: 989px) {
-    &__sign {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-    }
-    &__name {
-      font-size: 19px;
+    &__logo {
+      height: 52px;
     }
   }
 }

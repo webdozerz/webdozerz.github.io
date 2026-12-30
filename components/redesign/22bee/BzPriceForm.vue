@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import BzIcon from '~/components/redesign/22bee/BzIcon.vue'
 import BzPhone from '~/components/redesign/22bee/BzPhone.vue'
+// явно: автоимпорт Nuxt пропускает часть экспортов этого файла, и пререндер падает
+import { bzContacts } from '~/utils/22bee'
 
 // Форма «Получить прайс» — как три формы оригинала: имя, телефон с MAX / WhatsApp, согласие. В концепте никуда не уходит.
 const props = withDefaults(defineProps<{ title?: string; button?: string }>(), { title: '', button: 'Получить цены' })

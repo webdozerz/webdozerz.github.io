@@ -1,4 +1,7 @@
-const STORAGE_KEY = 'bz-concept-order'
+// явно: автоимпорт Nuxt пропускает часть экспортов этого файла, и пререндер падает
+import { bzBulk, bzTaresOf, bzSort, bzMoney, bzKg, bzPacks, bzPriceOf, type BzSort, type BzTare } from '~/utils/22bee'
+
+const STORAGE_KEY = 'bz-concept-order-2'
 
 export interface BzForm {
   name: string
@@ -9,57 +12,71 @@ export interface BzForm {
 }
 
 export interface BzLine {
+  key: string
   sort: BzSort
+  tare: BzTare
   qty: number
   kg: number
   price: number
   sum: number
-  bulk: boolean
-  toBulk: number
 }
 
-// Заявка концепта «Мёд и Соты»: id сорта -> число куботейнеров (у сотов — рамок).
+// Заявка концепта «Мёд и Соты»: «сорт:вес тары» -> число упаковок (куботейнеры 34 и 15 кг, у сотов — ящики по 20 кг).
 // Корзины у оригинала нет — оптовики оставляют телефон в форме, поэтому заявка превращается в готовое письмо на их почту.
 // Хранится только в браузере, никуда не отправляется.
 export const useBee22Order = () => {
   const items = useState<Record<string, number>>('bz-items', () => ({}))
   const form = useState<BzForm>('bz-form', () => ({ name: '', phone: '', messenger: 'MAX', city: '', comment: '' }))
+  // Выбранная тара сорта: общая для прайса и страницы сорта
+  const tares = useState<Record<string, number>>('bz-tares', () => ({}))
 
-  const lineOf = (sort: BzSort, qty: number): BzLine => {
-    if (sort.frames) return { sort, qty, kg: 0, price: sort.tiers[0].price, sum: 0, bulk: false, toBulk: 0 }
-    const kg = qty * bzCube
-    const tier = bzTierOf(sort, kg)
-    return { sort, qty, kg, price: tier.price, sum: kg * tier.price, bulk: kg >= bzBulk, toBulk: bzCubesToBulk(qty) }
-  }
-
-  const lines = computed<BzLine[]>(() =>
-    Object.entries(items.value).flatMap(([id, qty]) => {
+  const keyOf = (s: BzSort, t: BzTare) => `${s.id}:${t.kg}`
+  const packs = computed(() =>
+    Object.entries(items.value).flatMap(([key, qty]) => {
+      const [id, w] = key.split(':')
       const sort = bzSort(id)
-      return sort ? [lineOf(sort, qty)] : []
+      const tare = sort && bzTaresOf(sort).find((t) => t.kg === Number(w))
+      return sort && tare ? [{ key, sort, tare, qty, kg: qty * tare.kg }] : []
     }),
   )
-  const count = computed(() => lines.value.length)
-  const kg = computed(() => lines.value.reduce((n, l) => n + l.kg, 0))
-  const total = computed(() => lines.value.reduce((n, l) => n + l.sum, 0))
-  const hasFrames = computed(() => lines.value.some((l) => l.sort.frames))
+  // Ступень цены — по общему весу заявки: 6 разных сортов по куботейнеру (204 кг) уже дают цену «от 200 кг» на всё.
+  // Ящики сот идут в этот вес по примерным 20 кг.
+  const kg = computed(() => packs.value.reduce((n, p) => n + p.kg, 0))
+  const bulk = computed(() => kg.value >= bzBulk)
+  const toBulk = computed(() => Math.max(0, bzBulk - kg.value))
 
-  const qtyOf = (id: string) => items.value[id] ?? 0
-  const minOf = (s: BzSort) => (s.frames ? bzMinFrames : 1)
-  const setQty = (s: BzSort, qty: number) => {
-    const next = { ...items.value }
-    const n = Math.floor(Number(qty) || 0)
-    if (n < minOf(s)) delete next[s.id]
-    else next[s.id] = Math.min(n, 999)
-    items.value = next
+  const lines = computed<BzLine[]>(() =>
+    packs.value.map((p) => {
+      const price = bzPriceOf(p.sort, p.tare, bulk.value)
+      return { ...p, price, sum: p.kg * price }
+    }),
+  )
+  const count = computed(() => new Set(lines.value.map((l) => l.sort.id)).size)
+  const total = computed(() => lines.value.reduce((n, l) => n + l.sum, 0))
+  const hasBoxes = computed(() => lines.value.some((l) => l.tare.box))
+
+  const tareOf = (s: BzSort) => bzTaresOf(s).find((t) => t.kg === tares.value[s.id]) ?? bzTaresOf(s)[0]
+  const setTare = (s: BzSort, t: BzTare) => {
+    tares.value = { ...tares.value, [s.id]: t.kg }
   }
-  const add = (s: BzSort) => setQty(s, Math.max(qtyOf(s.id) + 1, minOf(s)))
-  const sub = (s: BzSort) => setQty(s, qtyOf(s.id) - 1)
-  const remove = (s: BzSort) => setQty(s, 0)
+  const lineOf = (s: BzSort, t: BzTare) => lines.value.find((l) => l.key === keyOf(s, t)) ?? null
+  const hasSort = (s: BzSort) => lines.value.some((l) => l.sort.id === s.id)
+  const qtyOf = (s: BzSort, t: BzTare) => items.value[keyOf(s, t)] ?? 0
+  const setQty = (s: BzSort, t: BzTare, qty: number) => {
+    const n = Math.min(Math.floor(Number(qty) || 0), 999)
+    const key = keyOf(s, t)
+    const rest = Object.fromEntries(Object.entries(items.value).filter(([k]) => k !== key))
+    // у уже добавленной строки место в списке не меняется
+    items.value = n < 1 ? rest : { ...items.value, [key]: n }
+  }
+  const add = (s: BzSort, t: BzTare) => setQty(s, t, qtyOf(s, t) + 1)
+  const sub = (s: BzSort, t: BzTare) => setQty(s, t, qtyOf(s, t) - 1)
+  const remove = (s: BzSort, t: BzTare) => setQty(s, t, 0)
   const clear = () => {
     items.value = {}
   }
 
-  const text = computed(() => bzLetter(lines.value, form.value, kg.value, total.value))
+  const text = computed(() => bzLetter(lines.value, form.value, kg.value, total.value, hasBoxes.value))
 
   // Вызывается один раз в оболочке: подтягивает сохранённое и следит за изменениями.
   const persist = () => {
@@ -83,17 +100,17 @@ export const useBee22Order = () => {
     )
   }
 
-  return { items, form, lines, count, kg, total, hasFrames, lineOf, qtyOf, minOf, setQty, add, sub, remove, clear, text, persist }
+  return { items, form, lines, count, kg, bulk, toBulk, total, hasBoxes, tareOf, setTare, lineOf, hasSort, qtyOf, setQty, add, sub, remove, clear, text, persist }
 }
 
 // Письмо так, как его написал бы закупщик: сорт, куботейнеры и вес, цена за кг, сумма.
-export const bzLetter = (lines: BzLine[], form: BzForm, kg: number, total: number) => {
+export const bzLetter = (lines: BzLine[], form: BzForm, kg: number, total: number, approx: boolean) => {
   const rows = lines.map((l, i) => {
-    if (l.sort.frames) return `${i + 1}. ${l.sort.title} — ${bzFramesLabel(l.qty)}, ${bzMoney(l.price)}/кг (сумму посчитаете по весу рамок)`
-    return `${i + 1}. ${l.sort.title} — ${bzCubes(l.qty)}, ${bzKg(l.kg)} × ${bzMoney(l.price)}/кг = ${bzMoney(l.sum)}`
+    const pack = l.tare.box ? `${bzPacks(l.tare, l.qty)}, примерно ${bzKg(l.kg)}` : `${bzPacks(l.tare, l.qty)} по ${l.tare.kg} кг, ${bzKg(l.kg)}`
+    return `${i + 1}. ${l.sort.title} — ${pack} × ${bzMoney(l.price)}/кг = ${bzMoney(l.sum)}`
   })
   const out = ['Здравствуйте! Хочу заказать мёд по ценам с сайта:', '', ...rows, '']
-  if (kg) out.push(`Всего: ${bzKg(kg)} на ${bzMoney(total)}`)
+  if (kg) out.push(`Всего: ${approx ? 'примерно ' : ''}${bzKg(kg)} на ${bzMoney(total)}`)
   out.push(`Доставка транспортной компанией в: ${form.city || 'город уточню'}`)
   if (form.name) out.push(`Имя / организация: ${form.name}`)
   if (form.phone) out.push(`Телефон: ${form.phone} (${form.messenger})`)

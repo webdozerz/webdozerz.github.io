@@ -2,6 +2,22 @@
 import BzIcon from '~/components/redesign/22bee/BzIcon.vue'
 import BzSortRow from '~/components/redesign/22bee/BzSortRow.vue'
 import BzPriceForm from '~/components/redesign/22bee/BzPriceForm.vue'
+// явно: автоимпорт Nuxt пропускает часть экспортов этого файла, и пререндер падает
+import {
+  bzSorts,
+  bzMinPrice,
+  bzInStock,
+  bzPath,
+  bzMoney,
+  bzKg,
+  bzContacts,
+  bzAdvantages,
+  bzPayment,
+  bzDelivery,
+  bzDocs,
+  bzReviews,
+  bzPhotos,
+} from '~/utils/22bee'
 
 const order = useBee22Order()
 const ui = useBee22Ui()
@@ -39,11 +55,11 @@ onBeforeUnmount(() => clearInterval(tick))
   <div class="bz-home">
     <section class="bz-wrap bz-hero">
       <div class="bz-hero__panel">
-        <p class="bz-hero__place"><BzIcon name="pin" :size="18" />Алтайский край · сбор {{ bzYear }}</p>
+        <p class="bz-hero__place"><BzIcon name="pin" :size="18" />Алтайский край · Барнаул</p>
         <h1>{{ bzContacts.motto }}</h1>
         <p class="bz-hero__lead">
-          Алтайский мёд оптом <b>от {{ bzMoney(bzMinPrice) }} за кг</b> — с собственных пасек, по ГОСТу. Куботейнеры по 34 кг, документы
-          на каждую партию, работаем в Меркурии.
+          Мёд оптом <b>от {{ bzMoney(bzMinPrice) }} за кг</b> — с пасек на Алтае, по ГОСТу. Куботейнеры по 34 кг, документы на каждую
+          партию, работаем в Меркурии.
         </p>
         <ul class="bz-hero__facts">
           <li v-for="f in facts" :key="f.big">
@@ -77,7 +93,7 @@ onBeforeUnmount(() => clearInterval(tick))
     <section id="sorta" class="bz-wrap bz-section bz-board">
       <div class="bz-head">
         <h2 class="bz-h2">Мёд весовой в куботейнерах</h2>
-        <p>Цена за килограмм. Минимальный заказ — 1 куботейнер, 34 кг. Берёте от 200 кг одного сорта — считаем по второй цене.</p>
+        <p>Цена за килограмм. Минимальный заказ — 1 куботейнер, 34 кг. Набираете от 200 кг в любых сортах — всё считаем по второй цене.</p>
       </div>
       <div class="bz-board__list">
         <BzSortRow v-for="s in bzSorts" :key="s.id" :sort="s" />
@@ -85,8 +101,9 @@ onBeforeUnmount(() => clearInterval(tick))
       <div v-if="order.count.value" class="bz-board__total">
         <p>
           В заявке {{ order.count.value }} {{ order.count.value === 1 ? 'сорт' : order.count.value < 5 ? 'сорта' : 'сортов' }}
-          <template v-if="order.kg.value"> · <b>{{ bzKg(order.kg.value) }}</b> на <b>{{ bzMoney(order.total.value) }}</b></template>
-          <template v-if="order.hasFrames.value"> + соты по весу</template>
+          <template v-if="order.kg.value"> · <b>{{ order.hasBoxes.value ? '≈ ' : '' }}{{ bzKg(order.kg.value) }}</b> на <b>{{ bzMoney(order.total.value) }}</b></template>
+          <small v-if="order.bulk.value" class="is-ok">Цена от 200 кг действует на все сорта</small>
+          <small v-else-if="order.kg.value">Ещё {{ bzKg(order.toBulk.value) }} любых сортов — и всё по цене от 200 кг</small>
         </p>
         <NuxtLink :to="bzPath('/zayavka')" class="bz-btn bz-btn--main">Оформить заявку <BzIcon name="arrow" :size="18" /></NuxtLink>
       </div>
@@ -419,6 +436,16 @@ onBeforeUnmount(() => clearInterval(tick))
   &__list {
     display: grid;
     gap: 10px;
+  }
+
+  &__total small {
+    display: block;
+    color: var(--bz-copper);
+    font-size: 14px;
+
+    &.is-ok {
+      color: var(--bz-green);
+    }
   }
 
   &__total {

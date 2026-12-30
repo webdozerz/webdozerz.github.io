@@ -1,18 +1,21 @@
 <script lang="ts" setup>
 import BzQty from '~/components/redesign/22bee/BzQty.vue'
+import BzTareSeg from '~/components/redesign/22bee/BzTareSeg.vue'
+// явно: автоимпорт Nuxt пропускает часть экспортов этого файла, и пререндер падает
+import { bzBulk, bzYear, bzSortPath, bzMoney, bzKg, bzPriceOf, type BzSort } from '~/utils/22bee'
 
-// Строка прайса: куботейнер сверху, две ступени цены колонками, счётчик куботейнеров.
+// Строка прайса: фото, выбор тары, две ступени цены колонками, счётчик упаковок.
 // Ступень, по которой сейчас считается заявка, подсвечена; под счётчиком — вес, сумма и сколько добрать до «от 200 кг».
 const props = defineProps<{ sort: BzSort }>()
 const order = useBee22Order()
 
-const qty = computed(() => order.qtyOf(props.sort.id))
-const line = computed(() => (qty.value ? order.lineOf(props.sort, qty.value) : null))
-const active = computed(() => (line.value && !props.sort.frames ? (line.value.bulk ? 1 : 0) : -1))
+const tare = computed(() => order.tareOf(props.sort))
+const line = computed(() => order.lineOf(props.sort, tare.value))
+const active = computed(() => (line.value ? (order.bulk.value ? 1 : 0) : -1))
 </script>
 
 <template>
-  <article class="bz-row" :class="{ 'is-out': !props.sort.stock, 'is-in': qty }">
+  <article class="bz-row" :class="{ 'is-out': !props.sort.stock, 'is-in': order.hasSort(props.sort) }">
     <NuxtLink :to="bzSortPath(props.sort.id)" class="bz-row__photo" :aria-label="props.sort.title">
       <img :src="props.sort.img" :alt="props.sort.title" width="550" height="311" loading="lazy" />
     </NuxtLink>
@@ -22,29 +25,26 @@ const active = computed(() => (line.value && !props.sort.frames ? (line.value.bu
       <p>
         <span class="bz-stock" :class="{ 'is-out': !props.sort.stock }">{{ props.sort.stock ? 'В наличии' : 'Нет в наличии' }}</span>
         <span>Сбор {{ bzYear }}</span>
-        <span>{{ props.sort.frames ? `от ${bzMinFrames} рамок` : 'куботейнер 34 кг' }}</span>
+        <span v-if="props.sort.box">ящик ≈ {{ tare.kg }} кг</span>
       </p>
+      <BzTareSeg v-if="!props.sort.box && props.sort.stock" :sort="props.sort" />
     </div>
 
     <dl class="bz-row__tiers">
-      <div v-for="(t, i) in props.sort.tiers" :key="t.from" class="bz-tier" :class="{ 'is-active': active === i, 'is-bulk': i === 1 }">
-        <dt>от {{ t.from }} кг</dt>
+      <div v-for="i in [0, 1]" :key="i" class="bz-tier" :class="{ 'is-active': active === i, 'is-bulk': i === 1 }">
+        <dt>от {{ i ? bzBulk : tare.kg }} кг</dt>
         <dd>
-          <b>{{ bzMoney(t.price) }}</b><span>/кг</span>
+          <b>{{ bzMoney(bzPriceOf(props.sort, tare, i === 1)) }}</b><span>/кг</span>
         </dd>
       </div>
     </dl>
 
     <div class="bz-row__buy">
-      <BzQty :sort="props.sort" />
-      <p v-if="line && !props.sort.frames" class="bz-row__sum">
-        <span>{{ bzKg(line.kg) }} · <b>{{ bzMoney(line.sum) }}</b></span>
-        <small v-if="line.toBulk">ещё {{ line.toBulk }}&nbsp;куб.&nbsp;— и&nbsp;{{ bzMoney(props.sort.tiers[1].price) }}/кг</small>
+      <BzQty :sort="props.sort" :tare="tare" />
+      <p v-if="line" class="bz-row__sum">
+        <span>{{ tare.box ? '≈ ' : '' }}{{ bzKg(line.kg) }} · <b>{{ bzMoney(line.sum) }}</b></span>
+        <small v-if="!order.bulk.value">ещё {{ bzKg(order.toBulk.value) }}&nbsp;— и&nbsp;{{ bzMoney(bzPriceOf(props.sort, tare, true)) }}/кг</small>
         <small v-else class="is-ok">цена от 200 кг</small>
-      </p>
-      <p v-else-if="line" class="bz-row__sum">
-        <span>{{ bzFramesLabel(line.qty) }}</span>
-        <small>сумма — по весу рамок</small>
       </p>
     </div>
   </article>
@@ -114,6 +114,10 @@ const active = computed(() => (line.value && !props.sort.frames ? (line.value.bu
       margin-top: 6px;
       color: var(--bz-muted);
       font-size: 14px;
+    }
+
+    .bz-tare {
+      margin-top: 8px;
     }
   }
 

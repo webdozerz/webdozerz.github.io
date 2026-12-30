@@ -1,21 +1,22 @@
 <script lang="ts" setup>
 import BzIcon from '~/components/redesign/22bee/BzIcon.vue'
+// явно: автоимпорт Nuxt пропускает часть экспортов этого файла, и пререндер падает
+import { bzPacks, type BzSort, type BzTare } from '~/utils/22bee'
 
-// Счётчик куботейнеров (у сотов — рамок). Пока сорта нет в заявке — кнопка «В заявку».
-const props = withDefaults(defineProps<{ sort: BzSort; big?: boolean }>(), { big: false })
+// Счётчик упаковок: куботейнеры выбранной тары, у сотов — ящики. Пока сорта в этой таре нет в заявке — кнопка «В заявку».
+const props = withDefaults(defineProps<{ sort: BzSort; tare: BzTare; big?: boolean }>(), { big: false })
 const order = useBee22Order()
 const ui = useBee22Ui()
 
-const qty = computed(() => order.qtyOf(props.sort.id))
-const unit = computed(() => (props.sort.frames ? 'рам.' : 'куб.'))
+const qty = computed(() => order.qtyOf(props.sort, props.tare))
+const unit = computed(() => (props.tare.box ? 'ящ.' : 'куб.'))
 const onAdd = () => {
-  const first = !qty.value
-  order.add(props.sort)
-  if (first) ui.say(`${props.sort.short}: ${props.sort.frames ? bzFramesLabel(bzMinFrames) : bzCubes(1) + ' · 34 кг'} в заявке`)
+  order.add(props.sort, props.tare)
+  ui.say(`${props.sort.short}: ${bzPacks(props.tare, 1)} · ${props.tare.box ? '≈ ' : ''}${props.tare.kg} кг в заявке`)
 }
 const onInput = (e: Event) => {
   const v = Number((e.target as HTMLInputElement).value)
-  if (v) order.setQty(props.sort, Math.max(v, order.minOf(props.sort)))
+  if (v) order.setQty(props.sort, props.tare, Math.max(v, 1))
 }
 </script>
 
@@ -26,7 +27,7 @@ const onInput = (e: Event) => {
     <span>В заявку</span>
   </button>
   <div v-else class="bz-qty" :class="{ 'is-big': props.big }">
-    <button type="button" :aria-label="`Убрать один, ${props.sort.short}`" @click="order.sub(props.sort)"><BzIcon :name="qty <= order.minOf(props.sort) ? 'trash' : 'minus'" :size="18" /></button>
+    <button type="button" :aria-label="`Убрать один, ${props.sort.short}`" @click="order.sub(props.sort, props.tare)"><BzIcon :name="qty <= 1 ? 'trash' : 'minus'" :size="18" /></button>
     <label>
       <input
         :value="qty"
@@ -39,6 +40,6 @@ const onInput = (e: Event) => {
       />
       <span>{{ unit }}</span>
     </label>
-    <button type="button" :aria-label="`Добавить один, ${props.sort.short}`" @click="order.add(props.sort)"><BzIcon name="plus" :size="18" /></button>
+    <button type="button" :aria-label="`Добавить один, ${props.sort.short}`" @click="order.add(props.sort, props.tare)"><BzIcon name="plus" :size="18" /></button>
   </div>
 </template>

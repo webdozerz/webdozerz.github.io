@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import BzIcon from '~/components/redesign/22bee/BzIcon.vue'
 import BzQty from '~/components/redesign/22bee/BzQty.vue'
-// явно: Nuxt 3.12 из package-lock (CI) не подхватывает bzBulk автоимпортом в этом файле — пререндер падал с «bzBulk is not defined»
-import { bzBulk, bzCube } from '~/utils/22bee'
+import BzTareSeg from '~/components/redesign/22bee/BzTareSeg.vue'
+// явно: автоимпорт Nuxt пропускает часть экспортов этого файла, и пререндер падает
+import { bzBulk, bzYear, bzSorts, bzSort, bzPath, bzSortPath, bzMoney, bzKg, bzPacks, bzPriceOf } from '~/utils/22bee'
 
 // Страница сорта: у оригинала все сорта на одной странице, и в поиске «гречишный мёд оптом Алтай» его не найти.
 const route = useRoute()
@@ -11,19 +12,16 @@ if (!sort.value) throw createError({ statusCode: 404, statusMessage: 'Сорт �
 
 const order = useBee22Order()
 const ui = useBee22Ui()
-const qty = computed(() => order.qtyOf(sort.value!.id))
-const line = computed(() => (qty.value ? order.lineOf(sort.value!, qty.value) : null))
+const tare = computed(() => order.tareOf(sort.value!))
+const line = computed(() => order.lineOf(sort.value!, tare.value))
 const others = computed(() => bzSorts.filter((s) => s.id !== sort.value!.id))
 
-// Пример расчёта до добавления: 1 куботейнер и 6 куботейнеров (204 кг)
+// Пример расчёта до добавления: одна упаковка и столько, чтобы набрать 200 кг
 const examples = computed(() =>
-  sort.value!.frames
-    ? []
-    : [1, Math.ceil(bzBulk / bzCube)].map((n) => {
-        const kg = n * bzCube
-        const t = bzTierOf(sort.value!, kg)
-        return { n, kg, price: t.price, sum: kg * t.price }
-      }),
+  [1, Math.ceil(bzBulk / tare.value.kg)].map((n) => {
+    const kg = n * tare.value.kg
+    return { n, kg, sum: kg * bzPriceOf(sort.value!, tare.value, kg >= bzBulk) }
+  }),
 )
 
 useSeoMeta({
@@ -51,37 +49,39 @@ useSeoMeta({
         <h1>{{ sort.title }}</h1>
         <p class="bz-sort__meta">
           <span class="bz-stock" :class="{ 'is-out': !sort.stock }">{{ sort.stock ? 'В наличии' : 'Нет в наличии' }}</span>
-          <span>{{ sort.frames ? `Мёд в рамках, заказ от ${bzMinFrames} рамок` : 'Весовой, в куботейнере 34 кг' }}</span>
+          <span>{{ sort.box ? `Ящиками, вес ящика примерно ${tare.kg} кг` : `Весовой, в куботейнере ${tare.kg} кг` }}</span>
         </p>
 
+        <div v-if="!sort.box && sort.stock" class="bz-sort__tare">
+          <span>Куботейнер</span>
+          <BzTareSeg :sort="sort" />
+          <small v-if="tare.add">+{{ tare.add }} ₽ за кг к цене в таре 34 кг</small>
+        </div>
+
         <dl class="bz-sort__tiers">
-          <div v-for="(t, i) in sort.tiers" :key="t.from" class="bz-tier" :class="{ 'is-bulk': i === 1, 'is-active': line && !sort.frames && (line.bulk ? 1 : 0) === i }">
-            <dt>от {{ t.from }} кг</dt>
-            <dd><b>{{ bzMoney(t.price) }}</b><span>/кг</span></dd>
+          <div v-for="i in [0, 1]" :key="i" class="bz-tier" :class="{ 'is-bulk': i === 1, 'is-active': line && (order.bulk.value ? 1 : 0) === i }">
+            <dt>от {{ i ? bzBulk : tare.kg }} кг</dt>
+            <dd><b>{{ bzMoney(bzPriceOf(sort, tare, i === 1)) }}</b><span>/кг</span></dd>
           </div>
         </dl>
 
         <div class="bz-sort__calc">
-          <BzQty :sort="sort" big />
-          <div v-if="line && !sort.frames" class="bz-sort__result">
-            <p>{{ bzCubes(line.qty) }} · {{ bzKg(line.kg) }} × {{ bzMoney(line.price) }}</p>
+          <BzQty :sort="sort" :tare="tare" big />
+          <div v-if="line" class="bz-sort__result">
+            <p>{{ bzPacks(tare, line.qty) }} · {{ tare.box ? '≈ ' : '' }}{{ bzKg(line.kg) }} × {{ bzMoney(line.price) }}</p>
             <b>{{ bzMoney(line.sum) }}</b>
-            <small v-if="line.toBulk">Ещё {{ bzCubes(line.toBulk) }} — и цена {{ bzMoney(sort.tiers[1].price) }}/кг</small>
+            <small v-if="!order.bulk.value">Ещё {{ bzKg(order.toBulk.value) }} любых сортов — и цена {{ bzMoney(bzPriceOf(sort, tare, true)) }}/кг</small>
             <small v-else class="is-ok">Считаем по цене от 200 кг</small>
           </div>
-          <div v-else-if="line" class="bz-sort__result">
-            <p>{{ bzFramesLabel(line.qty) }}</p>
-            <small>Сумму посчитаем по весу рамок: {{ bzMoney(sort.tiers[0].price) }}/кг, от 200 кг — {{ bzMoney(sort.tiers[1].price) }}/кг</small>
-          </div>
-          <ul v-else-if="examples.length" class="bz-sort__examples">
+          <ul v-else class="bz-sort__examples">
             <li v-for="e in examples" :key="e.n">
-              <span>{{ bzCubes(e.n) }}, {{ bzKg(e.kg) }}</span>
+              <span>{{ bzPacks(tare, e.n) }}, {{ tare.box ? '≈ ' : '' }}{{ bzKg(e.kg) }}</span>
               <b>{{ bzMoney(e.sum) }}</b>
             </li>
           </ul>
         </div>
 
-        <NuxtLink v-if="qty" :to="bzPath('/zayavka')" class="bz-btn bz-btn--line is-big">Перейти к заявке <BzIcon name="arrow" :size="18" /></NuxtLink>
+        <NuxtLink v-if="order.hasSort(sort)" :to="bzPath('/zayavka')" class="bz-btn bz-btn--line is-big">Перейти к заявке <BzIcon name="arrow" :size="18" /></NuxtLink>
         <button v-else-if="!sort.stock" type="button" class="bz-btn bz-btn--line is-big" @click="ui.priceModal.value = true">Узнать о новом сборе</button>
       </div>
     </div>
@@ -179,6 +179,21 @@ useSeoMeta({
     flex-wrap: wrap;
     gap: 6px 16px;
     color: var(--bz-muted);
+  }
+
+  &__tare {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    color: var(--bz-ink);
+    font-weight: 600;
+
+    small {
+      color: var(--bz-muted);
+      font-size: 14px;
+      font-weight: 400;
+    }
   }
 
   &__tiers {
