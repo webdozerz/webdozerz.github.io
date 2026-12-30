@@ -34,6 +34,14 @@ const featured = [
 
 const allProjects = [
   {
+    to: '/redesign/pchelaru/',
+    image: '/redesign/pchelaru/og.jpg',
+    title: 'Пасека Калёнова',
+    text: 'Пасека в подмосковном Гаврилово: на первом экране прививочная рамка с четырьмя стадиями одной матки, каждую можно сразу купить; матки, пчелопакеты, продукты пасеки, три книги, семинары и экскурсии, вопросы пчеловодов, статьи, видео, вестник в PDF.',
+    source: 'https://pchelaru.ru/',
+    tags: ['Nuxt 3', 'Vue', 'Megagroup'],
+  },
+  {
     to: '/redesign/medpolyana/',
     image: '/redesign/medpolyana/og.jpg',
     title: 'Медовая поляна',
