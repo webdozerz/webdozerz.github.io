@@ -33,6 +33,14 @@ const featured = [
 
 const allProjects = [
   {
+    to: '/redesign/medpolyana/',
+    image: '/redesign/medpolyana/og.jpg',
+    title: 'Медовая поляна',
+    text: 'Семейная пасека под Уфой: на первом экране собираете подарочную башню из четырёх баночек мёда, меняете сорт в каждой и отправляете готовый состав в заявку; сорта мёда, соты, продукты пчеловодства и товары для пчеловодов, цены, отзывы, фотогалерея с подписями хозяев.',
+    source: 'https://медоваяполяна.рф/',
+    tags: ['Nuxt 3', 'Vue', 'Megagroup'],
+  },
+  {
     to: '/redesign/start-college/',
     image: '/redesign/start-college/og.jpg',
     title: 'СтАрт-Колледж',
