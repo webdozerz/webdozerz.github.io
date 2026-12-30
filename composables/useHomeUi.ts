@@ -114,6 +114,8 @@ export function useHomeUi() {
   }
 
   function scrollTo(id: string) {
+    // Прилипание экранов фильма не должно перехватывать переход к разделу.
+    document.documentElement.classList.remove('film-snap')
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 

@@ -10,8 +10,6 @@ export const profileEn = {
   city: 'Tomsk, Russia',
   workFormat: 'remote, hybrid or on-site',
   stackLine: 'Vue 3 · Nuxt · TypeScript',
-  focusLabel: 'Among my projects:',
-  focus: ['crypto exchange trading terminals', 'financial admin panels', 'multilingual SSR websites', 'Telegram Mini Apps'],
   leadIntro: 'I own complex frontends end to end: from architecture and the UI kit to API integration and real-time data.',
   lead: 'In recent years: crypto exchange trading terminals, financial admin panels, multilingual SSR websites and Telegram Mini Apps.',
   about: 'On my projects I am responsible for the starter template, UI kit, API layer with generated types, WebSocket real-time, tests and CI. I write code together with AI agents from agreed specifications and help the team work the same way. I mentor new developers and plan the work on the project.',

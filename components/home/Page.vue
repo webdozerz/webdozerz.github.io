@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
     <HomeHeader />
 
     <main>
-      <HomeHero />
+      <HomeFilm />
 
       <HomeSection id="works" index="01" :title="t('Выполненные работы', 'Client work')">
         <HomeWorks />
