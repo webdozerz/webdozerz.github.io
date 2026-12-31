@@ -211,6 +211,8 @@ html:has(.ms) {
   background: #fff;
   color: var(--ms-ink);
   font: 400 16px/1.55 'Wix Madefor Display', system-ui, sans-serif;
+  // Телефон закрашивает тёмным весь прямоугольник кнопки, у куботейнера он больше картинки. Отклик — свой, ниже
+  -webkit-tap-highlight-color: transparent;
 
   * {
     box-sizing: border-box;
@@ -239,6 +241,9 @@ html:has(.ms) {
   :where(button, input, textarea) {
     font: inherit;
     color: inherit;
+  }
+  :where(a, button, summary):active {
+    opacity: 0.75;
   }
   :where(a, button, input, textarea, summary):focus-visible {
     outline: 3px solid #8fc98a;

@@ -167,8 +167,10 @@ const facts = [
     &.is-small img {
       scale: 0.76;
     }
-    &:hover img {
-      filter: brightness(1.06);
+    @media (hover: hover) {
+      &:hover img {
+        filter: brightness(1.06);
+      }
     }
     &:focus-visible {
       outline: 0;
