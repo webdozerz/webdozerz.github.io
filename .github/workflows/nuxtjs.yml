@@ -8,6 +8,8 @@ on:
   # Runs on pushes targeting the default branch
   push:
     branches: ["master"]
+    # Эти папки на сайт не попадают
+    paths-ignore: [".claude/**", "graft/**"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -48,8 +50,23 @@ jobs:
       - name: Install dependencies
         timeout-minutes: 5
         run: pnpm install --frozen-lockfile
+      # Архив концептов собирается один раз и лежит в кэше. Годится ли он, решает сам скрипт:
+      # сверяет хэши файлов, из которых архив собран.
+      - name: Restore redesign archive
+        uses: actions/cache/restore@v4
+        with:
+          path: .archive
+          key: redesign-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: redesign-archive-
       - name: Static HTML export with Nuxt
-        run: pnpm run generate
+        id: generate
+        run: pnpm run generate:split
+      - name: Save redesign archive
+        if: steps.generate.outputs.archive == 'rebuilt'
+        uses: actions/cache/save@v4
+        with:
+          path: .archive
+          key: redesign-archive-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
