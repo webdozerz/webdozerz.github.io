@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Точечная сетка первого экрана: точки расходятся от курсора, подсвечиваются акцентом,
 // а клик пускает волну. По мотивам DotGrid из Vue Bits (David Haz), переписано без gsap.
-// Цикл анимации крутится, только пока точки двигаются или курсор рядом.
+// Цикл анимации крутится, только пока точки двигаются: курсор стоит — холст не перерисовываем.
 
 const GAP = 22
 const SIZE = 2
@@ -103,7 +103,7 @@ function step() {
       moving = true
   }
   draw()
-  if ((moving || pointer.inside) && visible) {
+  if (moving && visible) {
     raf = requestAnimationFrame(step)
   }
   else {

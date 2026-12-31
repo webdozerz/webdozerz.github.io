@@ -20,10 +20,12 @@
     "@nuxtjs/google-fonts": "^3.2.0",
     "highlight.js": "^11.11.1",
     "nuxt": "^3.12.2",
+    "three": "0.188.0",
     "vue": "latest"
   },
   "devDependencies": {
     "@nuxt/eslint": "^0.3.13",
+    "@types/three": "^0.188.0",
     "eslint": "^9.5.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.1.3",

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-// Первый экран — фильм из Blender: один предмет проходит пять сцен, по кадрам на прокрутку.
-// Кадры — webp с прозрачностью, поэтому годятся и тёмной, и светлой теме.
-// Сцена и рендер: scripts/home-film/.
+import type { FilmPlayer } from '~/lib/home-film'
 
-const STEP_FRAMES = 32
+// Первый экран — живая 3D-сцена: один предмет проходит пять экранов, положение задаёт прокрутка.
+// Сцену рисует видеокарта (lib/home-film/, three.js), код и картинки экранов грузятся после первой отрисовки страницы.
+// До этого, без WebGL и при «уменьшении движения» показываем готовые картинки: scripts/home-film/posters.mjs.
+
 const STEPS = 5
-const LAST_FRAME = STEP_FRAMES * (STEPS - 1)
 
 const { t } = useLocale()
 const { stats } = useProfile()
@@ -41,71 +41,108 @@ const scenes = [
 ]
 const stepNames = [t('Начало', 'Start'), t('Слои интерфейса', 'Interface layers'), ...scenes.slice(1).map(s => s.title)]
 
-// Подписи слоёв стоят у правых углов пластин; точки посчитаны проекцией камеры в кадре 32.
+// Подписи слоёв: проценты — место на готовой картинке, в живой сцене подпись едет за своим слоем.
 const layers = [
-  { label: t('Экран', 'Screen'), x: 87, y: 21.5 },
-  { label: t('UI-кит', 'UI kit'), x: 86, y: 40 },
-  { label: t('Данные', 'Data'), x: 85, y: 57 },
-  { label: 'API', x: 84, y: 73 },
+  { label: t('Экран', 'Screen'), x: 86.9, y: 22.3 },
+  { label: t('UI-кит', 'UI kit'), x: 85.4, y: 41.1 },
+  { label: t('Данные', 'Data'), x: 84, y: 58.3 },
+  { label: 'API', x: 82.7, y: 74.2 },
 ]
 
 const root = ref<HTMLElement>()
+const stage = ref<HTMLElement>()
 const object = ref<HTMLElement>()
 const canvas = ref<HTMLCanvasElement>()
+const labels = ref<HTMLElement[]>([])
 const current = ref(0)
-const painted = ref(false)
+const live = ref(false)
+// Картинки грузим по одной: только экраны, до которых дошли.
+const posters = reactive(new Set([0]))
+watch(current, step => live.value || posters.add(step))
 
 let texts: HTMLElement[] = []
-let ctx: CanvasRenderingContext2D | null = null
 let reduced = false
+let disposed = false
+
+let player: FilmPlayer | undefined
+let box = { x: 0, y: 0, w: 1, h: 1 }
+let onScreen = true
+let raf = 0
+let last = 0
+let time = 0
 let target = 0
 let shown = 0
-let drawn = -1
-let raf = 0
-let disposed = false
-const frames: (HTMLImageElement | undefined)[] = []
+let moving = false
+const tilt = { x: 0, y: 0, toX: 0, toY: 0 }
 
-function nearest(frame: number) {
-  for (let d = 0; d <= LAST_FRAME; d++) {
-    if (frames[frame - d])
-      return frame - d
-    if (frames[frame + d])
-      return frame + d
+function frame(now: number) {
+  raf = requestAnimationFrame(frame)
+  const delta = now - last
+  last = now
+  const dt = Math.min(delta, 50) / 1000
+  time += dt
+  // При анимации сглаживать нечего: сцена идёт ровно за прокруткой.
+  shown = moving ? target : shown + (target - shown) * (1 - Math.exp(-dt * 24))
+  const ease = 1 - Math.exp(-dt * 6)
+  tilt.x += (tilt.toX - tilt.x) * ease
+  tilt.y += (tilt.toY - tilt.y) * ease
+  player!.render(shown, time, tilt.x, tilt.y)
+  if (Math.abs(shown - 1) < 0.5) {
+    layers.forEach((layer, i) => {
+      const { x, y } = player!.label(layers.length - 1 - i) // в сцене слои считаются снизу
+      labels.value[i]!.style.translate = `${(x - box.x - layer.x / 100 * box.w).toFixed(1)}px ${(y - box.y - layer.y / 100 * box.h).toFixed(1)}px`
+    })
   }
-  return -1
+  tune(delta)
 }
 
-function paint() {
-  const index = nearest(Math.round(shown))
-  if (index < 0 || index === drawn || !ctx)
+function toggleLoop() {
+  const run = live.value && onScreen && !document.hidden
+  if (run && !raf) {
+    last = performance.now()
+    raf = requestAnimationFrame(frame)
+  }
+  else if (!run) {
+    cancelAnimationFrame(raf)
+    raf = 0
+  }
+}
+
+// Не успеваем рисовать — снижаем разрешение. Если две ступени подряд не помогли, дело не в видеокарте
+// (например, телефон в режиме энергосбережения держит 30 кадров): возвращаем качество и больше не трогаем.
+let lowest = 0
+const load = { sum: 0, count: 0, level: 0, base: 0, tries: 0, settled: false }
+
+function tune(delta: number) {
+  if (load.settled || delta > 250)
     return
-  const { width, height } = canvas.value!
-  ctx.clearRect(0, 0, width, height)
-  ctx.drawImage(frames[index]!, 0, 0, width, height)
-  drawn = index
-  painted.value = true
-}
-
-function render() {
-  raf = 0
-  const gap = target - shown
-  shown = Math.abs(gap) < 0.4 ? target : shown + gap * 0.4
-  paint()
-  if (shown !== target)
-    schedule()
-}
-
-function schedule() {
-  raf ||= requestAnimationFrame(render)
+  load.sum += delta
+  if (++load.count < 40 || moving)
+    return
+  const average = load.sum / load.count
+  load.sum = load.count = 0
+  if (load.tries && average < load.base * 0.85)
+    load.tries = 0
+  if (average < 21)
+    return
+  if (load.tries === 2 || load.level === lowest) {
+    load.settled = true
+    if (average > 55)
+      stopLive()
+    else if (load.tries === 2)
+      player!.setQuality(load.level -= 2)
+    return
+  }
+  if (!load.tries)
+    load.base = average
+  load.tries++
+  player!.setQuality(++load.level)
 }
 
 function onProgress(progress: number, animating: boolean) {
   current.value = Math.round(progress)
-  target = reduced ? current.value * STEP_FRAMES : progress * STEP_FRAMES
-  // При анимации сглаживать нечего: кадр идёт ровно за прокруткой.
-  if (animating || reduced)
-    shown = target
-  schedule()
+  target = progress
+  moving = animating
   if (reduced)
     return
   texts.forEach((panel, i) => {
@@ -115,41 +152,44 @@ function onProgress(progress: number, animating: boolean) {
   })
 }
 
-onMounted(() => {
-  texts = [...root.value!.querySelectorAll<HTMLElement>('.film__text')]
-  reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-})
-
 const { goTo } = useFilmScroll(root, STEPS, {
   blocked: () => paletteOpen.value || terminalOpen.value,
   onProgress,
 })
 
-// Сначала пять опорных кадров, затем каждый четвёртый, затем остальные: прокрутка работает, не дожидаясь всех.
-async function loadFrames() {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-  const keysOnly = reduced || !!connection?.saveData
-  const folder = innerWidth <= 900 ? 'm' : 'd'
-  const all = Array.from({ length: LAST_FRAME + 1 }, (_, i) => i)
-  const rank = (i: number) => (i % STEP_FRAMES === 0 ? 0 : i % 4 === 0 ? 1 : 2)
-  const queue = all.filter(i => !keysOnly || rank(i) === 0).sort((a, b) => rank(a) - rank(b) || a - b)
-  const worker = async () => {
-    while (queue.length && !disposed) {
-      const index = queue.shift()!
-      const image = new Image()
-      image.src = `/home/film/${folder}/${String(index).padStart(3, '0')}.webp`
-      try {
-        await image.decode()
-        frames[index] = image
-        if (Math.abs(index - shown) <= Math.abs(drawn - shown) || drawn < 0)
-          schedule()
-      }
-      catch {
-        // Кадр не загрузился: вместо него покажется соседний.
-      }
-    }
+function measure() {
+  const { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h } = object.value!
+  box = { x, y, w, h }
+  player?.resize(stage.value!.clientWidth, stage.value!.clientHeight, box)
+}
+
+async function startLive() {
+  try {
+    const film = await import('~/lib/home-film')
+    if (disposed)
+      return
+    lowest = film.QUALITY_LEVELS - 1
+    player = await film.createFilm(canvas.value!)
   }
-  await Promise.all(Array.from({ length: 6 }, worker))
+  catch {
+    return // нет WebGL или видеокарты: остаются картинки
+  }
+  if (disposed) {
+    player.dispose()
+    return
+  }
+  measure()
+  shown = target
+  player.render(shown, 0, 0, 0)
+  live.value = true
+  toggleLoop()
+}
+
+function stopLive() {
+  posters.add(current.value)
+  live.value = false
+  toggleLoop()
+  labels.value.forEach(label => (label.style.translate = ''))
 }
 
 const grid = ref<{ onPointerMove: (e: PointerEvent) => void, onPointerLeave: () => void, onPointerDown: (e: PointerEvent) => void }>()
@@ -164,28 +204,48 @@ function onPointerMove(event: PointerEvent) {
   el.style.setProperty('--mx', `${event.clientX}px`)
   el.style.setProperty('--my', `${event.clientY}px`)
   // Предмет чуть поворачивается за курсором.
-  object.value?.style.setProperty('--ry', `${((event.clientX / innerWidth - 0.5) * 7).toFixed(2)}deg`)
-  object.value?.style.setProperty('--rx', `${((0.5 - event.clientY / innerHeight) * 6).toFixed(2)}deg`)
+  tilt.toX = (event.clientY / innerHeight - 0.5) * 0.14
+  tilt.toY = (event.clientX / innerWidth - 0.5) * 0.24
 }
 
 function onPointerLeave() {
   pointerInside.value = false
   grid.value?.onPointerLeave()
-  object.value?.style.setProperty('--ry', '0deg')
-  object.value?.style.setProperty('--rx', '0deg')
+  tilt.toX = tilt.toY = 0
 }
 
+let resizeObserver: ResizeObserver | undefined
+let viewObserver: IntersectionObserver | undefined
+
 onMounted(() => {
-  const el = canvas.value!
-  el.width = innerWidth <= 900 ? 720 : 1280
-  el.height = Math.round(el.width / 1.2)
-  ctx = el.getContext('2d')
-  loadFrames()
+  texts = [...root.value!.querySelectorAll<HTMLElement>('.film__text')]
+  reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+  if (reduced || connection?.saveData)
+    return
+  resizeObserver = new ResizeObserver(measure)
+  resizeObserver.observe(stage.value!)
+  viewObserver = new IntersectionObserver(([entry]) => {
+    onScreen = !!entry?.isIntersecting
+    toggleLoop()
+  })
+  viewObserver.observe(stage.value!)
+  document.addEventListener('visibilitychange', toggleLoop)
+  canvas.value!.addEventListener('webglcontextlost', stopLive)
+  if ('requestIdleCallback' in window)
+    requestIdleCallback(startLive, { timeout: 1500 })
+  else
+    setTimeout(startLive, 300)
 })
 
 onBeforeUnmount(() => {
   disposed = true
   cancelAnimationFrame(raf)
+  resizeObserver?.disconnect()
+  viewObserver?.disconnect()
+  document.removeEventListener('visibilitychange', toggleLoop)
+  canvas.value?.removeEventListener('webglcontextlost', stopLive)
+  player?.dispose()
 })
 </script>
 
@@ -199,27 +259,26 @@ onBeforeUnmount(() => {
     @pointerleave="onPointerLeave"
     @pointerdown="grid?.onPointerDown($event)"
   >
-    <div class="film__stage">
+    <div ref="stage" class="film__stage">
       <div class="film__glow" aria-hidden="true" />
       <ClientOnly>
         <HomeDotGrid ref="grid" />
       </ClientOnly>
 
+      <canvas ref="canvas" class="film__canvas" :class="{ 'film__canvas--on': live }" aria-hidden="true" />
       <div ref="object" class="film__object" aria-hidden="true">
-        <div class="film__float">
-          <picture v-show="!painted">
-            <source media="(max-width: 900px)" srcset="/home/film/m/000.webp">
-            <img src="/home/film/d/000.webp" alt="" width="1280" height="1067" fetchpriority="high">
-          </picture>
-          <canvas ref="canvas" />
-          <span
-            v-for="layer in layers"
-            :key="layer.label"
-            class="film__layer mono"
-            :class="{ 'film__layer--on': current === 1 }"
-            :style="{ left: `${layer.x}%`, top: `${layer.y}%` }"
-          >{{ layer.label }}</span>
-        </div>
+        <picture v-for="step in posters" :key="step" class="film__poster" :class="{ 'film__poster--on': !live && current === step }">
+          <source media="(max-width: 900px)" :srcset="`/home/film/${step}-m.webp`">
+          <img :src="`/home/film/${step}.webp`" alt="" width="1280" height="1067" :fetchpriority="step ? 'auto' : 'high'">
+        </picture>
+        <span
+          v-for="layer in layers"
+          :key="layer.label"
+          ref="labels"
+          class="film__layer mono"
+          :class="{ 'film__layer--on': current === 1 }"
+          :style="{ left: `${layer.x}%`, top: `${layer.y}%` }"
+        >{{ layer.label }}</span>
       </div>
 
       <nav class="film__steps" :aria-label="t('Экраны', 'Screens')">
@@ -305,24 +364,35 @@ html.film-snap {
     aspect-ratio: 1.2;
     margin-top: calc(var(--w) / -2.4);
     pointer-events: none;
-    transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 0.35s ease-out;
   }
 
-  &__float {
+  // Холст на весь экран: предметы влетают из-за его края, а не из-за рамки.
+  &__canvas {
     position: absolute;
     inset: 0;
-    animation: film-float 7s ease-in-out infinite alternate;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
 
-    img,
-    canvas {
-      position: absolute;
-      inset: 0;
+    &--on {
+      opacity: 1;
+    }
+  }
+
+  &__poster {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s;
+
+    &--on {
+      opacity: 1;
+    }
+
+    img {
       width: 100%;
       height: 100%;
-      // Предметы, влетающие из-за края кадра, проявляются, а не обрезаются по линейке.
-      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
-      mask-composite: intersect;
     }
   }
 
@@ -391,8 +461,16 @@ html.film-snap {
     scroll-snap-stop: always;
   }
 
+  // На всю высоту экрана: «Листайте» держится за низ этого блока и едет вместе с ним.
   &__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    justify-content: center;
     width: 410px;
+    will-change: transform, opacity;
     pointer-events: auto;
   }
 
@@ -414,16 +492,6 @@ html.film-snap {
 
   &__link {
     margin-top: 32px;
-  }
-}
-
-@keyframes film-float {
-  from {
-    transform: translateY(-7px);
-  }
-
-  to {
-    transform: translateY(7px);
   }
 }
 
@@ -451,6 +519,7 @@ html.film-snap {
     }
 
     &__text {
+      align-self: flex-start;
       width: 100%;
       max-width: 560px;
       margin: 0 auto;
@@ -465,12 +534,6 @@ html.film-snap {
     &__link {
       margin-top: 20px;
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .film__float {
-    animation: none;
   }
 }
 </style>

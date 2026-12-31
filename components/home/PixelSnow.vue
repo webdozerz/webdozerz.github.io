@@ -26,12 +26,11 @@ function spawn(atTop = false): Flake {
 }
 
 function resize() {
+  // Снежинки — квадраты по целым пикселям: двойная плотность им не нужна, а холст на весь экран стоил бы вчетверо дороже.
   const el = canvas.value!
-  const dpr = Math.min(window.devicePixelRatio || 1, 2)
-  el.width = Math.round(innerWidth * dpr)
-  el.height = Math.round(innerHeight * dpr)
+  el.width = innerWidth
+  el.height = innerHeight
   ctx = el.getContext('2d')
-  ctx?.setTransform(dpr, 0, 0, dpr, 0, 0)
 }
 
 function frame(now: number) {
@@ -89,5 +88,6 @@ onBeforeUnmount(() => {
   width: 100vw;
   height: 100vh;
   pointer-events: none;
+  image-rendering: pixelated;
 }
 </style>

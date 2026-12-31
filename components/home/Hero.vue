@@ -93,6 +93,8 @@ onBeforeUnmount(() => clearInterval(timer))
 
 <style lang="scss" scoped>
 .hero {
+  width: 100%;
+
   &__meta {
     display: flex;
     flex-wrap: wrap;
@@ -154,7 +156,7 @@ onBeforeUnmount(() => clearInterval(timer))
 
   &__next {
     position: absolute;
-    left: 24px;
+    left: 0;
     bottom: 28px;
     color: var(--h-muted);
     font-size: 14px;
